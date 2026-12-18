@@ -194,6 +194,9 @@ button{cursor:pointer}
 .installCard img{flex:none;width:64px;height:64px;border-radius:14px;object-fit:contain;background:#faf7f2;border:1px solid var(--line)}
 .installCard div{flex:1 1 260px}
 .installed [data-install],.installed [data-install-band]{display:none!important}
+.guideCard .row{flex-wrap:wrap;gap:10px}
+.btn{white-space:nowrap}
+.btn.soon{background:transparent;color:var(--mute);border-color:var(--line);cursor:default}
 .teaser{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:start;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:22px;margin:30px 0}
 .tcover{height:200px;border-radius:10px;display:flex;align-items:flex-end;padding:12px;color:var(--fg);font:400 19px/1.1 Newsreader,Georgia,serif;box-shadow:0 6px 18px rgba(69,58,99,.25)}
 .instSteps li{margin:8px 0}
@@ -347,12 +350,15 @@ document.addEventListener('click', e => {
 const lockTag = a => a.member ? '<span class="lock">Members</span>' : '';
 const qList = arr => `<ul class="list">${arr.map(a => `<li><a href="#q-${a.id}"><span>${esc(a.q)}</span>${lockTag(a)}</a></li>`).join('')}</ul>`;
 const colour = s => s === 'n' ? 'var(--ng)' : 'var(--cg)';
+const buyBtn = (g, label) => g.soon
+  ? `<span class="btn soon" aria-disabled="true">${esc(label)}</span>`
+  : `<a class="btn" href="${g.buyUrl ? esc(g.buyUrl) : '#guides'}" ${g.buyUrl ? 'target="_blank" rel="noopener"' : ''} data-buy="${esc(g.title)}." data-url="${esc(g.buyUrl)}">${esc(label)}</a>`;
 const guideCard = g => `<div class="guideCard">
   <div class="cover" style="background:${colour(g.s)}">${esc(g.title)}</div>
   <div class="meta">${esc(g.type)}</div>
   <div>${esc(g.blurb)}</div>
   <div class="row"><span class="price">${esc(g.price)}</span>
-  <a class="btn" href="${g.buyUrl ? esc(g.buyUrl) : '#guides'}" ${g.buyUrl ? 'target="_blank" rel="noopener"' : ''} data-buy="${esc(g.title)}." data-url="${esc(g.buyUrl)}">Buy and download</a></div>
+  ${buyBtn(g, g.soon ? 'Coming soon' : g.pwyc ? 'Get your copy' : 'Buy and download')}</div>
 </div>`;
 const sideCards = s => `<aside class="side">
   <div class="card"><h3>Need to talk to someone?</h3><p>Free, confidential helplines are open now.</p><button class="btn ghost" data-help>See helplines</button></div>
@@ -411,7 +417,7 @@ function teaser(g){
       <h2 style="font-size:24px">Go a little deeper with “${esc(g.title)}”</h2>
       <p class="note" style="margin:0 0 6px">${esc(g.type)}</p>
       <ul>${(g.inside||[]).map(i => `<li>${esc(i)}</li>`).join('')}</ul>
-      <div class="trow"><a class="btn" href="${g.buyUrl ? esc(g.buyUrl) : '#guides'}" ${g.buyUrl ? 'target="_blank" rel="noopener"' : ''} data-buy="${esc(g.title)}." data-url="${esc(g.buyUrl)}">Buy and download, ${esc(g.price)}</a>
+      <div class="trow">${buyBtn(g, g.soon ? 'Coming soon' : g.pwyc ? 'Get your copy: ' + g.price.toLowerCase() : 'Buy and download, ' + g.price)}
       <a href="#circle">Members get 20% off</a></div>
     </div>
   </div>`;
@@ -448,6 +454,7 @@ function guides(){
     <div class="crumb"><a href="#home">Home</a> / Guides</div>
     <h1 style="font-size:clamp(32px,4.5vw,48px)">Guides to download and keep</h1>
     <p>Practical workbooks, scripts and toolkits. Buy once, keep forever. Members get 20% off.</p>
+    <p class="note" style="max-width:44em">If cost is a barrier, <a href="#contact">get in touch</a> and Caryn will send you a free copy. Please note: purchases may show on bank statements and in your email, so only buy if that's safe for you.</p>
   </div></section>
   <section class="band"><div class="wrap">${part('n')}${part('c')}</div></section>`;
 }

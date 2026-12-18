@@ -401,32 +401,33 @@ window.ANSWERS = [
 
 /* ---------------- PAID GUIDES (PDFs) ----------------
    price: what you'll charge. These are PLACEHOLDERS.
+   pwyc: true = pay what you can.  soon: true = shows 'Coming soon' (remove when ready to sell).
    inside: what the guide contains (shown as a teaser on answers)
    buyUrl: paste your shop link here (Payhip, Gumroad, Stripe link...)
 */
 window.GUIDES = [
-  { id: "safe-exit", s: "n", title: "The safe exit plan", type: "Workbook · 16 pages", price: "£14",
+  { id: "safe-exit", s: "n", title: "The safe exit plan", type: "Workbook · 16 pages", price: "Pay what you can", pwyc: true,
     blurb: "A step-by-step planner for leaving safely: documents, money, tech safety, where to go and what to say.", inside: ["A fill-in safety plan, with a one-page summary to photograph", "Documents and essentials checklist", "Phone, tracking and online safety checks", "Planning for money, children and pets", "Your plan for the day you leave, and the weeks after"],
     buyUrl: "" },
-  { id: "grey-rock", s: "n", title: "Grey rock and boundary scripts", type: "Phrasebook · 60+ scripts", price: "£9",
+  { id: "grey-rock", s: "n", title: "Grey rock and boundary scripts", type: "Phrasebook · 60+ scripts", price: "£9", soon: true,
     blurb: "Calm, ready-made replies for goading, guilt-trips, co-parenting messages and family pressure.", inside: ["60+ calm replies for goading, guilt-trips and accusations", "Grey rock message templates for co-parenting", "Scripts for family pressure and flying monkeys", "How to hold a boundary when they push back"],
     buyUrl: "" },
-  { id: "is-it-me", s: "n", title: "Is it me? Seeing the pattern", type: "Reflective journal · 30 prompts", price: "£9",
+  { id: "is-it-me", s: "n", title: "Is it me? Seeing the pattern", type: "Reflective journal · 30 prompts", price: "£9", soon: true,
     blurb: "Gentle prompts and checklists to help you see your relationship clearly and trust what you notice.", inside: ["30 reflective prompts", "Checklists to see the pattern clearly", "A two-week incident and feelings tracker", "Exercises to rebuild trust in what you notice"],
     buyUrl: "" },
-  { id: "family", s: "n", title: "Surviving the narcissistic family", type: "Guide · 28 pages", price: "£12",
+  { id: "family", s: "n", title: "Surviving the narcissistic family", type: "Guide · 28 pages", price: "£12", soon: true,
     blurb: "Holidays, visits, siblings, flying monkeys and deciding how much contact is right for you.", inside: ["Planning visits, holidays and family events", "Deciding how much contact is right for you", "Handling siblings and flying monkeys", "Scripts for setting limits with a parent"],
     buyUrl: "" },
-  { id: "rebuilding", s: "n", title: "Rebuilding after leaving", type: "30-day journal", price: "£12",
+  { id: "rebuilding", s: "n", title: "Rebuilding after leaving", type: "30-day journal", price: "£12", soon: true,
     blurb: "Daily pages for the first month after leaving: cravings, doubt, self-trust and small wins.", inside: ["30 days of short journal pages", "What to do when you miss them", "Handling contact attempts and hoovering", "Small daily steps to rebuild self-trust"],
     buyUrl: "" },
-  { id: "calm-body", s: "c", title: "Calm in your body", type: "Nervous system toolkit · 20 pages", price: "£12",
+  { id: "calm-body", s: "c", title: "Calm in your body", type: "Nervous system toolkit · 20 pages", price: "£12", soon: true,
     blurb: "Grounding, breathing and settling practices for hypervigilance, panic and shutdown.", inside: ["10 grounding and breathing practices", "A plan for panic, overwhelm and shutdown", "Understanding hypervigilance", "A daily nervous system check-in sheet"],
     buyUrl: "" },
-  { id: "feelings-map", s: "c", title: "Your feelings map", type: "Worksheets · 16 pages", price: "£7",
+  { id: "feelings-map", s: "c", title: "Your feelings map", type: "Worksheets · 16 pages", price: "£7", soon: true,
     blurb: "Name, understand and assess your feelings, with a feelings wheel and daily check-in sheets.", inside: ["A feelings wheel to print", "Daily check-in sheets", "Worksheets for anger, guilt and numbness", "How to tell what a feeling needs"],
     buyUrl: "" },
-  { id: "contact", s: "c", title: "Contact, less contact or no contact?", type: "Decision workbook · 22 pages", price: "£12",
+  { id: "contact", s: "c", title: "Contact, less contact or no contact?", type: "Decision workbook · 22 pages", price: "£12", soon: true,
     blurb: "Weigh your options about an abuser who's still in your life, and plan boundaries you can hold.", inside: ["Weighing up full, reduced or no contact", "Planning boundaries you can hold", "Preparing for, and recovering from, visits", "Thinking through confrontation safely"],
     buyUrl: "" }
 ];
