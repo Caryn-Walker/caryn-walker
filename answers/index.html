@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Safe Answers</title>
-<meta name="claude:search" content="A question-and-answer library for people affected by narcissistic abuse and for adult survivors of childhood abuse. Visitors search or browse written answers by topic, read practical steps, find helplines, and see downloadable guides and a membership. Soft lavender and violet design with serif headings, a butterfly logo and a quick exit button, like a support charity's help centre.">
+<title>Safe Answers | Caryn Walker</title>
+<link rel="canonical" href="https://carynwalker.com/answers/">
+<meta property="og:title" content="Safe Answers | Caryn Walker">
+<meta property="og:description" content="Free, kind answers about narcissistic abuse and life after childhood abuse, from counsellor Caryn Walker. Recognising it, leaving safely, family, and healing.">
+<meta name="app-base" content="/answers/">
+<meta name="app-page" content="">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Free, kind answers about narcissistic abuse and life after childhood abuse, from counsellor Caryn Walker. Recognising it, leaving safely, family, and healing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -268,8 +272,8 @@ footer a{display:block;padding:4px 0}
   </div>
 </dialog>
 
-<script src="content.js"></script>
-<script src="brand.js"></script>
+<script src="/answers/content.js"></script>
+<script src="/answers/brand.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -481,8 +485,20 @@ function showNudge(){
   n.querySelector('a').addEventListener('click', () => n.remove());
   document.body.appendChild(n);
 }
+/* On the live site each answer has its own page, e.g. /answers/what-is-gaslighting/ */
+const BASE = document.querySelector('meta[name="app-base"]')?.content || '';
+const PAGE = document.querySelector('meta[name="app-page"]')?.content || '';
+function fixLinks(root){
+  if (!BASE) return;
+  root.querySelectorAll('a[href^="#"]').forEach(a => {
+    const t = a.getAttribute('href').slice(1);
+    if (t.startsWith('q-') && byId[t.slice(2)]) a.href = BASE + t.slice(2) + '/';
+    else if (t === 'home' || t === '') a.href = BASE;
+    else a.href = BASE + '#' + t;
+  });
+}
 function route(){
-  const h = location.hash.slice(1);
+  const h = location.hash.slice(1) || PAGE;
   let html;
   if (h === 'narcissistic') html = section('n');
   else if (h === 'survivors') html = section('c');
@@ -496,6 +512,7 @@ function route(){
   if (h.startsWith('q-') && byId[h.slice(2)]) { read.add(h); if (read.size === 3 && !nudged) showNudge(); }
   document.querySelectorAll('#nav a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + h));
   scrollTo(0, 0);
+  fixLinks(document);
   wire(h);
 }
 function wire(h){
