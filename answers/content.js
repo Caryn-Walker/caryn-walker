@@ -1,0 +1,473 @@
+/* =========================================================
+   CARYN WALKER · SAFE ANSWERS — CONTENT LIBRARY
+   ---------------------------------------------------------
+   Edit this file to change answers, guides and prices.
+   Every answer is a DRAFT for Caryn to read and approve.
+   Set  approved: true  once you've checked an answer.
+
+   Each answer:
+     id       short unique name, no spaces (used in links)
+     s        section: "n" = narcissistic abuse, "c" = childhood abuse
+     t        topic name (must match a topic in SECTIONS below)
+     q        the question
+     short    a 1–2 sentence answer shown first
+     body     paragraphs (array of strings)
+     tryThis  practical steps (array). Keep to ONE free tip;
+              the full toolkit lives in the paid guide.
+              Safety essentials (e.g. leaving safely) stay fully free.
+     safety   true = show the "your safety first" box
+     guide    id of a paid guide to suggest (see GUIDES)
+     book     true = show a "Book a session with Caryn" link
+     member   true = members-only answer (shows preview + what's inside)
+     inside   (members only) list of what the full answer covers
+   ========================================================= */
+
+window.SECTIONS = [
+  {
+    id: "n",
+    name: "Narcissistic abuse",
+    tag: "Living with, recognising and leaving a narcissist",
+    topics: ["Recognising it", "Living with it", "Responding to goading", "Leaving safely", "Narcissistic family", "After leaving"]
+  },
+  {
+    id: "c",
+    name: "Childhood abuse survivors",
+    tag: "Understanding how childhood abuse shapes adult life",
+    topics: ["How it affects you", "Body and mind", "Understanding your feelings", "When the abuser is still in your life", "Healing"]
+  }
+];
+
+window.ANSWERS = [
+
+/* ---------------- NARCISSISTIC ABUSE ---------------- */
+
+{
+  id: "am-i-in-a-narcissistic-relationship", s: "n", t: "Recognising it", approved: true,
+  q: "How do I know if I'm in a narcissistic relationship?",
+  short: "Look at the pattern, not single moments. If you often feel confused, on edge, blamed and smaller than you used to be, and the relationship swings between warmth and coldness, take that seriously.",
+  body: [
+    "Only a clinician can diagnose narcissistic personality disorder. But you don't need a diagnosis to know you're being harmed. What matters is how the relationship works and how it leaves you feeling.",
+    "Common signs include: intense charm and attention early on (sometimes called love-bombing), followed by criticism and coldness; your memory or feelings being questioned so often that you doubt yourself; being blamed for their moods; rules that change without warning; and a sense that their needs always come first.",
+    "Many people notice changes in themselves before they name the problem. You might apologise constantly, rehearse conversations in your head, hide things to avoid a reaction, or feel you've lost touch with friends and with who you were.",
+    "If you recognise yourself in this, it isn't because you're weak or foolish. These patterns are designed, consciously or not, to keep you off balance."
+  ],
+  tryThis: [
+    "Keep a private note of incidents with dates and what was said. Store it somewhere they can't reach."
+  ],
+  safety: true, guide: "is-it-me"
+},
+{
+  id: "what-is-gaslighting", s: "n", t: "Recognising it", approved: true,
+  q: "What is gaslighting, and how do I know it's happening to me?",
+  short: "Gaslighting is when someone repeatedly makes you doubt your own memory, perception or sanity, so that you start to rely on their version of reality instead of yours.",
+  body: [
+    "It can sound like: \"That never happened.\" \"You're too sensitive.\" \"You're imagining things.\" \"Everyone agrees with me.\" Once in a while, anyone can remember something differently. Gaslighting is different because it's persistent and it always works in the other person's favour.",
+    "Over time you may stop trusting yourself. You might feel you're \"going mad\", check your memories with other people, or keep records just to feel sure of what happened.",
+    "A useful test: after a disagreement, do you usually come away feeling clearer, or more confused and guilty than when you started?"
+  ],
+  tryThis: [
+    "Don't argue about what's real. You can calmly say \"I remember it differently\" and leave it there."
+  ],
+  guide: "is-it-me"
+},
+{
+  id: "why-cant-i-leave", s: "n", t: "Recognising it", approved: true,
+  q: "I know it's bad. Why can't I just leave?",
+  short: "Because it isn't simple. Fear, money, children, housing, love, hope and a deep trauma bond all hold people in place. Not having left yet isn't a failure.",
+  body: [
+    "A trauma bond forms when kindness and cruelty are mixed together. The good moments feel like relief, and your mind holds on to them as proof that things could get better. This is a natural human response, not a sign that something is wrong with you.",
+    "There are often very practical barriers too: where you would live, how you would pay for things, what would happen with children or pets, and whether leaving would make them more dangerous.",
+    "Being stuck is very different from being unable to change anything. You can start building safety, support and options now, quietly and at your own pace."
+  ],
+  tryThis: [
+    "Talk to a domestic abuse helpline about your options. You don't have to be ready to leave to call."
+  ],
+  safety: true, guide: "safe-exit"
+},
+{
+  id: "how-to-respond-to-goading", s: "n", t: "Responding to goading", approved: true,
+  q: "How should I react when they try to goad me into an argument?",
+  short: "Give as little reaction as you safely can. Goading works by getting an emotional response. Calm, short, boring answers take away the fuel.",
+  body: [
+    "Goading might be a cutting comment, a dig at something you care about, or bringing up an old wound. The goal is often to provoke you, so you become the one who looks \"unreasonable\".",
+    "You don't have to defend yourself, explain, or win. Every explanation gives them more to pick apart. Short, neutral replies such as \"I hear you\", \"Okay\" or \"I'm not going to discuss this now\" are enough.",
+    "Your body will still react. Your heart may race and your face may feel hot. That's normal. Slow your breathing and buy yourself time before you speak."
+  ],
+  tryThis: [
+    "Prepare two or three neutral phrases ahead of time so you don't have to think in the moment."
+  ],
+  safety: true, guide: "grey-rock"
+},
+{
+  id: "what-is-grey-rock", s: "n", t: "Responding to goading", approved: true,
+  q: "What is the grey rock method and does it work?",
+  short: "Grey rock means becoming as uninteresting as a grey rock: calm, brief and unemotional, so there's nothing for them to feed on. It can lower conflict, but it isn't right for every situation.",
+  body: [
+    "In practice it means short factual answers, no sharing of personal news or feelings, and not taking the bait. Over time, some people lose interest in provoking someone who doesn't react.",
+    "It works best for contact you can't avoid, such as co-parenting, a workplace, or a family member you see occasionally.",
+    "Be careful. Some people escalate when they feel they're losing control. If you live with someone who becomes more dangerous when ignored, speak to a domestic abuse service about what's safe for you. Grey rock can also feel lonely over time, so make sure you have places where you can be fully yourself."
+  ],
+  tryThis: [
+    "Keep messages to facts: times, dates, arrangements."
+  ],
+  guide: "grey-rock"
+},
+{
+  id: "living-with-a-narcissist-day-to-day", s: "n", t: "Living with it", approved: true,
+  q: "How do I protect myself day to day while I still live with them?",
+  short: "Focus on what you can control: your safety, your support, your private space, and small daily acts that keep you connected to yourself.",
+  body: [
+    "Living with someone who belittles or controls you wears you down over time. Protecting yourself isn't about changing them. It's about keeping your sense of self alive while you work out what comes next.",
+    "Stay connected to at least one person outside the relationship. Isolation is one of the most powerful tools of control.",
+    "Guard your private world: your own bank account if possible, a safe way to communicate, and a place for important documents. Check your phone for location sharing and apps you didn't install.",
+    "Build small anchors into your day, like a walk, a song, a note to yourself, or ten minutes of quiet. These remind your nervous system that you exist apart from them."
+  ],
+  tryThis: [
+    "Check location sharing, linked accounts and saved passwords on your devices."
+  ],
+  safety: true, guide: "safe-exit"
+},
+{
+  id: "how-to-leave-safely", s: "n", t: "Leaving safely", approved: true,
+  q: "How do I leave a narcissist safely?",
+  short: "Plan quietly, get specialist support, and don't announce you're leaving if it might put you at risk. The time around leaving can be the most dangerous, so a safety plan matters.",
+  body: [
+    "Abusive partners often become more controlling or dangerous when they sense they're losing control. That's why many specialists advise against warning them in advance, and why planning ahead is so important.",
+    "A domestic abuse helpline can help you make a personal safety plan covering where you'll go, how you'll get there, who will help, and what you'll take. They can also tell you about refuges, legal protection and money support.",
+    "Prepare a bag or a list of essentials: ID, bank cards, medication, phone charger, key documents, a little cash, and anything precious. If you can, leave a copy with someone you trust.",
+    "Think about technology. Change passwords from a safe device, turn off location sharing, and be aware that shared accounts and tracking apps can reveal where you are."
+  ],
+  tryThis: [
+    "Call a domestic abuse helpline to build a safety plan (numbers are in the Get help panel).",
+    "Choose a safe word with a trusted person that means \"call for help\".",
+    "Pick a time to leave when they're not around, if possible.",
+    "If you're in immediate danger, call 999 (UK), 911 (US) or 112 (Europe)."
+  ],
+  safety: true, guide: "safe-exit"
+},
+{
+  id: "will-they-come-after-me", s: "n", t: "Leaving safely", approved: true,
+  q: "What if they try to pull me back after I leave?",
+  short: "They probably will try. Expect apologies, promises, guilt, gifts, crisis stories or anger. Knowing this ahead of time helps you hold your ground.",
+  body: [
+    "This is sometimes called \"hoovering\", like a vacuum trying to suck you back in. It might be a heartfelt message, a sudden emergency, involving your friends or family, or threats.",
+    "Before you leave, write a letter to your future self about why you're going. Read it when doubt comes. It will come, and that's normal.",
+    "Decide in advance how you'll handle contact. Blocking, a separate email for necessary contact, or communicating only through a solicitor are all options."
+  ],
+  tryThis: [
+    "Keep a list of the worst moments, to read when you only remember the good ones."
+  ],
+  safety: true, guide: "rebuilding"
+},
+{
+  id: "narcissistic-parent-adult", s: "n", t: "Narcissistic family", approved: true,
+  q: "How do I deal with a narcissistic parent now that I'm an adult?",
+  short: "You get to decide how much contact you have and on what terms. You can love a parent and still protect yourself from them.",
+  body: [
+    "With a narcissistic parent, the old family roles often snap back into place the moment you walk through the door. You may feel like a child again, trying to please, keep the peace or avoid their anger.",
+    "Your options aren't just \"put up with it\" or \"cut them off\". Many people choose something in between: shorter visits, meeting in public places, not discussing certain topics, or communicating by message rather than phone.",
+    "Expect pushback when you set limits. A parent who's used to control may call you selfish or ungrateful, or try to get relatives on their side. That reaction doesn't mean you're wrong. It often means the boundary matters."
+  ],
+  tryThis: [
+    "Plan your exit: drive yourself, so you can leave when you need to."
+  ],
+  guide: "family"
+},
+{
+  id: "flying-monkeys", s: "n", t: "Narcissistic family", approved: true,
+  q: "What do I do when family members take the narcissist's side?",
+  short: "This is painful and common. Narcissistic people are often skilled at shaping the story. You don't owe anyone a defence, and you can't make people see what they're not ready to see.",
+  body: [
+    "People who carry messages or pressure on someone else's behalf are sometimes called \"flying monkeys\". They might be well-meaning but misled, afraid of the narcissist themselves, or invested in keeping the peace.",
+    "Trying to convince them usually leads to more conflict. Often the most protective thing is a short, calm line: \"I'm not going to discuss my relationship with them.\"",
+    "It's okay to grieve the family support you hoped for. Look for people who believe you, even if they aren't family."
+  ],
+  tryThis: [
+    "Have one standard reply ready, and repeat it."
+  ],
+  guide: "family"
+},
+{
+  id: "why-do-i-miss-them", s: "n", t: "After leaving", approved: true,
+  q: "I've left. Why do I still miss them?",
+  short: "Because you bonded with the best version of them, and because your body got used to the highs and lows. Missing them doesn't mean you made the wrong choice.",
+  body: [
+    "The cycle of affection and cruelty creates a powerful attachment. When it stops, you can feel withdrawal: restlessness, longing, replaying memories, even physical aches.",
+    "You might be grieving the person you thought they were, the future you planned, or the hope that they'd change. All of that is real loss, and it deserves gentleness.",
+    "These feelings usually soften with time, distance and support. Missing someone and going back to them are two different things."
+  ],
+  tryThis: [
+    "When you miss them, finish the sentence: \"I miss them, and I also remember...\""
+  ],
+  guide: "rebuilding"
+},
+{
+  id: "co-parenting-with-a-narcissist", s: "n", t: "After leaving", approved: true, member: true,
+  q: "How do I co-parent with a narcissist?",
+  short: "Keep contact business-like, written and focused on the children. Parallel parenting, with minimal direct contact, often works better than trying to co-parent.",
+  inside: [
+    "Parallel parenting vs co-parenting: which suits your situation",
+    "Message templates for handovers, schedule changes and school issues",
+    "How to stop them using the children to reach you",
+    "Supporting children who come home upset or confused",
+    "When and how to get legal advice"
+  ],
+  guide: "grey-rock"
+},
+{
+  id: "trusting-myself-again", s: "n", t: "After leaving", approved: true, member: true,
+  q: "How do I learn to trust my own judgement again?",
+  short: "Trust rebuilds through small decisions you make and stand by. Your instincts weren't broken. They were drowned out.",
+  inside: [
+    "Why narcissistic abuse erodes self-trust",
+    "A 4-week practice of small decisions to rebuild confidence",
+    "Spotting red flags in new relationships and friendships",
+    "Quieting the critical voice that sounds like them"
+  ],
+  guide: "rebuilding"
+},
+{
+  id: "is-it-me-who-is-the-narcissist", s: "n", t: "Recognising it", approved: true, book: true,
+  q: "They say I'm the narcissist. What if they're right?",
+  short: "The fact that you're asking, and worrying about hurting others, is a good sign. People who abuse others rarely question themselves this way.",
+  body: [
+    "Accusing the other person of exactly what you're doing is a common tactic. It's sometimes called projection, and it turns the conversation away from their behaviour.",
+    "There's a name for what can happen when someone has been mistreated for a long time: reactive abuse. After months or years of provocation, fear and exhaustion, a person may finally shout, say something hurtful or push back. Often the abuser provokes this on purpose, then points to it as \"proof\" that you're the problem. A reaction is not abuse. Abuse is an ongoing pattern of power and control. Reacting to that pattern shows how much pressure you've been under. It isn't who you are, and it's a sign you need support and space, not more blame.",
+    "If you want clarity, a counsellor can help you look honestly at the relationship in a safe, non-judgemental space."
+  ],
+  tryThis: [
+    "Ask: who usually ends up apologising? Who changes their behaviour to keep the peace?"
+  ],
+  guide: "is-it-me"
+},
+
+/* ---------------- CHILDHOOD ABUSE SURVIVORS ---------------- */
+
+{
+  id: "how-does-childhood-abuse-affect-adults", s: "c", t: "How it affects you", approved: true,
+  q: "How does childhood abuse affect me as an adult?",
+  short: "It can shape how you see yourself, how safe you feel in your body, how you relate to others and how you handle stress. These effects make sense, and they can change.",
+  body: [
+    "Children adapt to survive. If home was unsafe, you may have learned to stay alert, keep quiet, please others, or switch off your feelings. Those strategies protected you then, but they can cause problems now.",
+    "Common effects in adulthood include anxiety, low mood, difficulty trusting people, feeling \"not good enough\", trouble with boundaries, people-pleasing, anger that seems to come from nowhere, and feeling numb or disconnected.",
+    "Research on adverse childhood experiences links early trauma with higher rates of later physical and mental health problems. That isn't a life sentence. It means your struggles have a cause, and support can help.",
+    "Many survivors find that understanding why they react the way they do is the first real relief."
+  ],
+  tryThis: [
+    "Notice one pattern you've always blamed yourself for, and ask: how might this have protected me as a child?"
+  ],
+  guide: "calm-body"
+},
+{
+  id: "why-cant-i-remember", s: "c", t: "How it affects you", approved: true,
+  q: "Why can't I remember much of my childhood?",
+  short: "Gaps in memory are common for survivors. The mind can protect itself by not storing or not recalling overwhelming experiences in the usual way.",
+  body: [
+    "Under extreme stress, the brain may store memories in fragments, as feelings, images, smells or body sensations, rather than as a clear story. Some people remember a lot, some very little, and many remember pieces.",
+    "You don't need full memories to know something wasn't right, and you don't need to force memories to heal. Your present-day feelings and patterns are valid information.",
+    "If memories do surface, it can be unsettling. It's best to work through them with a trained professional, at a pace that feels manageable."
+  ],
+  tryThis: [
+    "Don't try to dig for memories alone. Focus on feeling safe first."
+  ],
+  guide: "calm-body"
+},
+{
+  id: "trauma-in-the-body", s: "c", t: "Body and mind", approved: true,
+  q: "How does childhood trauma affect the body?",
+  short: "Trauma lives in your nervous system as well as your thoughts. It can show up as tension, exhaustion, gut problems, headaches, poor sleep, or always feeling on alert.",
+  body: [
+    "When a child lives with fear, their body's alarm system is switched on again and again. Over time it can get stuck on \"high alert\", or swing into shutting down. As an adult this can feel like jumpiness, tight muscles, a racing heart, or flatness and fatigue.",
+    "Many survivors live with long-term physical symptoms such as digestive issues, chronic pain, headaches or disrupted sleep. Always see a doctor about physical symptoms. And know that the link between stress and the body is real, not \"all in your head\".",
+    "Gentle body-based practices like slow breathing, movement, stretching and time in nature can help teach your nervous system that it's safe now."
+  ],
+  tryThis: [
+    "Try breathing in for 4 counts and out for 6, for two minutes."
+  ],
+  guide: "calm-body"
+},
+{
+  id: "always-on-edge", s: "c", t: "Body and mind", approved: true,
+  q: "Why am I always on edge, even when nothing is wrong?",
+  short: "That's hypervigilance. You learned to scan for danger because you needed to. Your body hasn't yet learned that you're safe now.",
+  body: [
+    "If you grew up watching for moods, footsteps or tone of voice, your brain became very good at spotting threat. That skill doesn't switch off just because you've grown up.",
+    "You might startle easily, struggle to relax, need to sit facing the door, or feel uneasy when things are calm, as if calm means something bad is coming.",
+    "This can ease with practice and support. The aim isn't to stop noticing things, but to help your body tell the difference between then and now."
+  ],
+  tryThis: [
+    "When you feel on edge, say to yourself: \"That was then. This is now. Right now I am...\" and describe where you are."
+  ],
+  guide: "calm-body"
+},
+{
+  id: "people-pleasing-fawning", s: "c", t: "Understanding your feelings", approved: true,
+  q: "Why do I always put everyone else first?",
+  short: "People-pleasing, sometimes called fawning, is often a survival response. As a child, keeping others happy may have been the safest thing you could do.",
+  body: [
+    "We usually hear about fight, flight and freeze. Fawning is another response: calming the threat by pleasing, agreeing or making yourself useful.",
+    "As an adult it can look like struggling to say no, apologising for everything, not knowing what you want, or feeling responsible for other people's feelings.",
+    "Changing this starts small. Each time you notice a need of your own and honour it, you teach yourself that your needs matter too."
+  ],
+  tryThis: [
+    "Before saying yes, pause and say: \"Let me get back to you.\""
+  ],
+  guide: "feelings-map"
+},
+{
+  id: "assessing-my-feelings", s: "c", t: "Understanding your feelings", approved: true,
+  q: "How do I understand and make sense of my own feelings?",
+  short: "Start by noticing and naming feelings without judging them. Many survivors were taught their feelings were wrong or dangerous, so this is a skill you're learning, not something you've failed at.",
+  body: [
+    "If showing emotion wasn't safe at home, you may have learned to push feelings down. As an adult, emotions might feel confusing, overwhelming or absent.",
+    "A simple method is to check in with three questions: Where do I feel this in my body? What word comes closest? What might this feeling be telling me I need?",
+    "Feelings carry information. Anger often points to a boundary being crossed. Sadness to a loss. Fear to a need for safety. You don't have to act on every feeling, but you can listen to it."
+  ],
+  tryThis: [
+    "Use a feelings list or wheel to find words beyond \"fine\", \"bad\" or \"stressed\"."
+  ],
+  guide: "feelings-map"
+},
+{
+  id: "anger-at-my-abuser", s: "c", t: "Understanding your feelings", approved: true,
+  q: "Is it normal to feel so angry, or to feel nothing at all?",
+  short: "Yes, both are normal. Anger can be a healthy sign that part of you knows you deserved better. Numbness is often the mind protecting you from too much at once.",
+  body: [
+    "Survivors may swing between rage, grief, guilt and numbness, sometimes in the same day. There's no right way to feel about what happened.",
+    "Anger is often a protective feeling. The aim isn't to get rid of it, but to express it safely: writing, physical exercise, or talking with someone who can hold it.",
+    "Feeling nothing can be confusing, but it isn't coldness. Feelings often return gradually as you start to feel safer.",
+    "If your feelings ever become overwhelming or frightening, reach out to a support line or a counsellor. You don't have to hold them alone."
+  ],
+  tryThis: [
+    "Write an unsent letter to the person who hurt you. Say everything."
+  ],
+  guide: "feelings-map"
+},
+{
+  id: "abuser-still-in-my-life", s: "c", t: "When the abuser is still in your life", approved: true,
+  q: "How do I cope when the person who abused me is still in my life?",
+  short: "You have more choice than you may feel you do. You can decide how much contact to have, on what terms, and you can protect yourself during contact.",
+  body: [
+    "Many survivors still see an abusive parent, sibling or relative at family events or in caring roles. Contact can stir up old fear and make you feel young and powerless again.",
+    "Options range from full contact with clear boundaries, to reduced or structured contact, to no contact. None of these is \"right\" for everyone. What matters is what keeps you safest and most yourself.",
+    "If you choose contact, plan for it: who else will be there, how long you'll stay, how you'll leave, and who you'll talk to afterwards."
+  ],
+  tryThis: [
+    "Before contact, decide one boundary you'll hold, for example leaving if a certain topic comes up."
+  ],
+  guide: "contact"
+},
+{
+  id: "should-i-confront", s: "c", t: "When the abuser is still in your life", approved: true, book: true,
+  q: "Should I confront my abuser?",
+  short: "Only if it's safe and you're doing it for yourself, not to get a particular reaction. Many abusers deny, minimise or blame. Healing doesn't depend on their response.",
+  body: [
+    "Some survivors find speaking up empowering. Others find it re-traumatising, especially when met with denial. Both outcomes are possible, so it helps to be clear about why you want to do it.",
+    "Ask yourself: What do I hope will happen? How will I cope if they deny it? Do I have support around me? Is there any risk to my safety?",
+    "Alternatives include writing a letter you don't send, speaking to an empty chair in counselling, or telling your story to someone who believes you.",
+    "If you're thinking about reporting the abuse to the police, survivor organisations can explain the process and support you through it."
+  ],
+  tryThis: [
+    "Talk it through with a counsellor first."
+  ],
+  safety: true, guide: "contact"
+},
+{
+  id: "inner-child-healing", s: "c", t: "Healing", approved: true, member: true,
+  q: "What is inner child work, and how do I start?",
+  short: "Inner child work means offering the younger you the care, safety and understanding they didn't get. It can be gentle and powerful.",
+  inside: [
+    "What inner child work is (and what it isn't)",
+    "Three gentle starter exercises",
+    "Writing letters to and from your younger self",
+    "How to stay grounded if it brings up strong feelings",
+    "When to do this work with a professional"
+  ],
+  guide: "feelings-map"
+},
+{
+  id: "will-i-ever-feel-normal", s: "c", t: "Healing", approved: true, member: true,
+  q: "Will I ever feel normal?",
+  short: "Many survivors go on to feel calmer, more connected and more themselves. Healing rarely means forgetting. It means the past has less power over today.",
+  inside: [
+    "What recovery actually looks like, stage by stage",
+    "Signs you're healing that are easy to miss",
+    "Dealing with setbacks and anniversaries",
+    "Building a life that feels safe and your own"
+  ],
+  guide: "calm-body"
+}
+];
+
+/* ---------------- PAID GUIDES (PDFs) ----------------
+   price: what you'll charge. These are PLACEHOLDERS.
+   inside: what the guide contains (shown as a teaser on answers)
+   buyUrl: paste your shop link here (Payhip, Gumroad, Stripe link...)
+*/
+window.GUIDES = [
+  { id: "safe-exit", s: "n", title: "The safe exit plan", type: "Workbook · 16 pages", price: "£14",
+    blurb: "A step-by-step planner for leaving safely: documents, money, tech safety, where to go and what to say.", inside: ["A fill-in safety plan, with a one-page summary to photograph", "Documents and essentials checklist", "Phone, tracking and online safety checks", "Planning for money, children and pets", "Your plan for the day you leave, and the weeks after"],
+    buyUrl: "" },
+  { id: "grey-rock", s: "n", title: "Grey rock and boundary scripts", type: "Phrasebook · 60+ scripts", price: "£9",
+    blurb: "Calm, ready-made replies for goading, guilt-trips, co-parenting messages and family pressure.", inside: ["60+ calm replies for goading, guilt-trips and accusations", "Grey rock message templates for co-parenting", "Scripts for family pressure and flying monkeys", "How to hold a boundary when they push back"],
+    buyUrl: "" },
+  { id: "is-it-me", s: "n", title: "Is it me? Seeing the pattern", type: "Reflective journal · 30 prompts", price: "£9",
+    blurb: "Gentle prompts and checklists to help you see your relationship clearly and trust what you notice.", inside: ["30 reflective prompts", "Checklists to see the pattern clearly", "A two-week incident and feelings tracker", "Exercises to rebuild trust in what you notice"],
+    buyUrl: "" },
+  { id: "family", s: "n", title: "Surviving the narcissistic family", type: "Guide · 28 pages", price: "£12",
+    blurb: "Holidays, visits, siblings, flying monkeys and deciding how much contact is right for you.", inside: ["Planning visits, holidays and family events", "Deciding how much contact is right for you", "Handling siblings and flying monkeys", "Scripts for setting limits with a parent"],
+    buyUrl: "" },
+  { id: "rebuilding", s: "n", title: "Rebuilding after leaving", type: "30-day journal", price: "£12",
+    blurb: "Daily pages for the first month after leaving: cravings, doubt, self-trust and small wins.", inside: ["30 days of short journal pages", "What to do when you miss them", "Handling contact attempts and hoovering", "Small daily steps to rebuild self-trust"],
+    buyUrl: "" },
+  { id: "calm-body", s: "c", title: "Calm in your body", type: "Nervous system toolkit · 20 pages", price: "£12",
+    blurb: "Grounding, breathing and settling practices for hypervigilance, panic and shutdown.", inside: ["10 grounding and breathing practices", "A plan for panic, overwhelm and shutdown", "Understanding hypervigilance", "A daily nervous system check-in sheet"],
+    buyUrl: "" },
+  { id: "feelings-map", s: "c", title: "Your feelings map", type: "Worksheets · 16 pages", price: "£7",
+    blurb: "Name, understand and assess your feelings, with a feelings wheel and daily check-in sheets.", inside: ["A feelings wheel to print", "Daily check-in sheets", "Worksheets for anger, guilt and numbness", "How to tell what a feeling needs"],
+    buyUrl: "" },
+  { id: "contact", s: "c", title: "Contact, less contact or no contact?", type: "Decision workbook · 22 pages", price: "£12",
+    blurb: "Weigh your options about an abuser who's still in your life, and plan boundaries you can hold.", inside: ["Weighing up full, reduced or no contact", "Planning boundaries you can hold", "Preparing for, and recovering from, visits", "Thinking through confrontation safely"],
+    buyUrl: "" }
+];
+
+/* ---------------- MEMBERSHIP ----------------
+   PLACEHOLDER price. joinUrl: paste your membership checkout link.
+*/
+window.MEMBERSHIP = {
+  name: "The Circle",
+  price: "£6.99",
+  per: "month",
+  perks: [
+    "Every members-only answer, across both sections",
+    "One new downloadable guide each month, yours to keep",
+    "20% off every guide in the shop",
+    "Ask a question and get priority for a written answer"
+  ],
+  joinUrl: ""
+};
+
+/* ---------------- HELPLINES ----------------
+   Checked December 2026. Re-check numbers every few months.
+*/
+window.HELPLINES = [
+  { region: "Emergency", items: [
+    { name: "Police / ambulance (UK)", num: "999" },
+    { name: "Emergency (US / Canada)", num: "911" },
+    { name: "Emergency (Europe, and most mobiles)", num: "112" }
+  ]},
+  { region: "UK", items: [
+    { name: "National Domestic Abuse Helpline (Refuge), 24 hours, free", num: "0808 2000 247", url: "https://www.nationaldahelpline.org.uk" },
+    { name: "Men's Advice Line, for men experiencing domestic abuse", num: "0808 801 0327", url: "https://mensadviceline.org.uk" },
+    { name: "NAPAC, for adult survivors of childhood abuse", num: "0808 801 0331", url: "https://napac.org.uk" },
+    { name: "Samaritans, 24 hours, for anyone struggling", num: "116 123", url: "https://www.samaritans.org" }
+  ]},
+  { region: "US", items: [
+    { name: "National Domestic Violence Hotline, 24/7 (or text START to 88788)", num: "1-800-799-7233", url: "https://www.thehotline.org" },
+    { name: "Childhelp, for children and adult survivors, call or text", num: "1-800-422-4453", url: "https://www.childhelphotline.org" },
+    { name: "988 Suicide & Crisis Lifeline, call or text", num: "988", url: "https://988lifeline.org" }
+  ]},
+  { region: "Anywhere else", items: [
+    { name: "Find a free helpline in your country", num: "", url: "https://findahelpline.com" }
+  ]}
+];
