@@ -11,6 +11,10 @@
 <meta name="app-page" content="q-always-on-edge">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="That&#39;s hypervigilance. You learned to scan for danger because you needed to. Your body hasn&#39;t yet learned that you&#39;re safe now.">
+<link rel="manifest" href="/answers/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/answers/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#4a3d73">
+<meta name="apple-mobile-web-app-title" content="Safe Answers">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
@@ -59,6 +63,7 @@ button{cursor:pointer}
       <a href="#survivors">Childhood abuse</a>
       <a href="#guides">Guides</a>
       <a href="#circle">Membership</a>
+      <a href="#contact">Contact</a>
     </nav>
     <button class="help" id="helpBtn" aria-haspopup="dialog">Get help</button>
     <button class="exit" id="exitBtn" title="Leave this site now (or press Esc twice)">Quick exit</button>
@@ -141,8 +146,13 @@ button{cursor:pointer}
 .bookme{display:flex;flex-wrap:wrap;gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:22px 0}
 .bookme img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover}
 .bookme div{flex:1 1 220px}
+.installCard{display:flex;flex-wrap:wrap;gap:18px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:var(--bg)}
+.installCard img{flex:none;width:64px;height:64px;border-radius:14px;object-fit:contain;background:#faf7f2;border:1px solid var(--line)}
+.installCard div{flex:1 1 260px}
+.installed [data-install],.installed [data-install-band]{display:none!important}
 .teaser{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:start;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:22px;margin:30px 0}
 .tcover{height:200px;border-radius:10px;display:flex;align-items:flex-end;padding:12px;color:var(--fg);font:400 19px/1.1 Newsreader,Georgia,serif;box-shadow:0 6px 18px rgba(69,58,99,.25)}
+.instSteps li{margin:8px 0}
 .teaser ul{margin:8px 0 16px;padding-left:1.2em}.teaser li{margin:4px 0}
 .trow{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
 .trow a:not(.btn){font-size:15px;color:var(--acc)}
@@ -204,6 +214,8 @@ footer a{display:block;padding:4px 0}
       <a href="#guides">Downloadable guides</a>
       <a href="#circle">Membership</a>
       <a href="#ask">Ask a question</a>
+      <a href="#contact">Contact Caryn</a>
+      <a href="#" data-install>Save this app to your phone</a>
     </div>
   </div>
 </footer>
@@ -216,6 +228,15 @@ footer a{display:block;padding:4px 0}
     <p>If you're in immediate danger, call emergency services. These helplines are free and confidential.</p>
     <div class="hl" id="hlList"></div>
     <p class="note">Calls to freephone numbers may not show on UK phone bills, but they will show in your phone's call history. Delete it if that's safer.</p>
+  </div>
+</dialog>
+
+<dialog id="installDlg" aria-labelledby="instTitle">
+  <div class="dlg">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h2 id="instTitle">Save Safe Answers to your phone</h2>
+    <div class="safe" style="margin-top:8px"><b>Before you save it:</b> the app icon will be visible to anyone who uses your phone. If that isn't safe for you, keep using the website in a private window instead.</div>
+    <div id="instBody"></div>
   </div>
 </dialog>
 
@@ -293,6 +314,7 @@ const sideCards = s => `<aside class="side">
   <div class="card"><h3>Need to talk to someone?</h3><p>Free, confidential helplines are open now.</p><button class="btn ghost" data-help>See helplines</button></div>
   <div class="card"><h3>Join ${esc(MEMBERSHIP.name)}</h3><p>Members-only answers, a new guide every month, and 20% off the shop.</p><a class="btn" href="#circle">${esc(MEMBERSHIP.price)} a ${esc(MEMBERSHIP.per)}</a></div>
   <div class="card"><h3>Can't find your question?</h3><p>Send it in and Caryn may answer it in the library.</p><a class="btn ghost" href="#ask">Ask a question</a></div>
+  <div class="card"><h3>Struggling?</h3><p>You don't have to carry this alone. Send Caryn a message, or book a session.</p><a class="btn ghost" href="#contact">Get in touch</a></div>
 </aside>`;
 
 /* ---------- views ---------- */
@@ -308,6 +330,13 @@ function home(){
   <section class="band" style="padding-top:0"><div class="wrap grid2">
     <div><h2>Most asked: narcissistic abuse</h2>${qList(pick('n'))}</div>
     <div><h2>Most asked: childhood abuse</h2>${qList(pick('c'))}</div>
+  </div></section>
+  <section class="band" data-install-band style="padding-top:0"><div class="wrap">
+    <div class="installCard">
+      <img src="${BASE ? BASE + 'icons/icon-192.png' : (window.BRAND_LOGO||'')}" alt="">
+      <div><h2 style="font-size:26px;margin:0 0 4px">Keep Safe Answers on your phone</h2><p style="margin:0">Save it like an app, so it's there whenever you need it. Free, and nothing to download from an app store.</p></div>
+      <button class="btn" data-install>Save to my phone</button>
+    </div>
   </div></section>
   <section class="band" style="background:var(--soft)"><div class="wrap">
     <h2>Guides you can keep</h2>
@@ -408,10 +437,42 @@ function ask(){
       <div><label for="askQ">Your question</label><textarea id="askQ" required placeholder="Type your question here"></textarea></div>
       <div><label for="askEmail">Email (optional, to hear when it's answered)</label>
         <input id="askEmail" type="email" placeholder="Use an address only you can see"></div>
-      <button class="btn" style="justify-self:start">Send question</button>
-      <p class="note" id="askNote"></p>
+      <button class="btn" style="justify-self:start" id="askSend">Send question</button>
+      <p class="note" id="askNote" role="status"></p>
     </form>
+    <p class="note">If you're struggling and need support yourself, <a href="#contact">contact Caryn directly</a> or <a href="#" data-help>see the helplines</a>.</p>
   </div></section>`;
+}
+
+function contact(){
+  const C = window.CONTACT || {};
+  return `<section class="band" style="background:var(--soft)"><div class="wrap">
+    <div class="crumb"><a href="#home">Home</a> / Contact</div>
+    <h1 style="font-size:clamp(32px,4.5vw,48px)">You don't have to do this alone</h1>
+    <p style="max-width:40em">Whether you're struggling right now or just want to talk things through, here's how to get support.</p>
+  </div></section>
+  <section class="band"><div class="wrap cols"><div>
+    <div class="safe"><b>If you're in danger right now,</b> call 999 (UK), 911 (US) or 112 (Europe). For free, confidential support any time, <a href="#" data-help>see the helplines</a>.</div>
+    <h2 style="font-size:26px;margin-top:28px">Send Caryn a message</h2>
+    <p>Caryn reads every message personally and will reply as soon as she can. This isn't a crisis service, so if you need help right now, please use the helplines.</p>
+    <form class="ask" id="contactForm">
+      <div><label for="cName">Your first name or a nickname</label><input id="cName" autocomplete="off"></div>
+      <div><label for="cEmail">Email, so Caryn can reply</label><input id="cEmail" type="email" required placeholder="Use an address only you can see"></div>
+      <div><label for="cTopic">What's it about?</label>
+        <select id="cTopic"><option>I'm struggling and need support</option><option>Booking a session</option><option>Guides or membership</option><option>Something else</option></select></div>
+      <div><label for="cMsg">Your message</label><textarea id="cMsg" required></textarea></div>
+      <button class="btn" style="justify-self:start" id="cSend">Send message</button>
+      <p class="note" id="cNote" role="status"></p>
+    </form>
+    <p class="note">For your safety: messages and replies may be seen by anyone who can open your email. Delete them afterwards if that's safer.</p>
+  </div>
+  <aside class="side">
+    <div class="card"><h3>Book a session</h3><p>Online counselling with Caryn: a safe, non-judgemental space to talk.</p><a class="btn" href="${esc(C.bookUrl||'https://carynwalker.com')}" target="_blank" rel="noopener">Book a session</a></div>
+    <div class="card"><h3>Other ways to reach Caryn</h3>
+      <p style="margin:0 0 6px">Email: <a href="mailto:${esc(C.email||'')}">${esc(C.email||'')}</a></p>
+      ${C.whatsapp ? `<p style="margin:0">WhatsApp: <a href="${esc(C.whatsapp)}" target="_blank" rel="noopener">send a message</a></p><p class="note" style="margin-top:8px">WhatsApp chats stay on your phone. Only use it if that's safe for you.</p>` : ''}
+    </div>
+  </aside></div></section>`;
 }
 
 function search(term){
@@ -441,6 +502,35 @@ function showNudge(){
   n.querySelector('a').addEventListener('click', () => n.remove());
   document.body.appendChild(n);
 }
+/* ---------- sending messages (Formspree) ---------- */
+async function sendForm(data){
+  try {
+    const r = await fetch((window.CONTACT||{}).formEndpoint, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ service: 'Safe Answers app' }, data)) });
+    return r.ok;
+  } catch (e) { return false; }
+}
+
+/* ---------- save to phone ---------- */
+let deferredInstall = null;
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+if (standalone) document.documentElement.classList.add('installed');
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; });
+addEventListener('appinstalled', () => { document.documentElement.classList.add('installed'); $('#installDlg').close(); });
+function openInstall(){
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const body = $('#instBody');
+  if (deferredInstall) {
+    body.innerHTML = '<p>Tap the button and your phone will add Safe Answers to your home screen.</p><button class="btn" id="doInstall">Save to my phone</button>';
+    $('#doInstall').addEventListener('click', async () => { deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; $('#installDlg').close(); });
+  } else if (ios) {
+    body.innerHTML = '<ol class="instSteps"><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (the square with an arrow pointing up).</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>';
+  } else {
+    body.innerHTML = '<ol class="instSteps"><li>Open your browser menu (usually <b>⋮</b> at the top right).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li><li>Tap <b>Install</b> or <b>Add</b>.</li></ol><p class="note">On a computer, look for the install icon at the right of the address bar.</p>';
+  }
+  $('#installDlg').showModal();
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-install]')) { e.preventDefault(); openInstall(); } });
+
 /* On the live site each answer has its own page, e.g. /answers/what-is-gaslighting/ */
 const BASE = document.querySelector('meta[name="app-base"]')?.content || '';
 const PAGE = document.querySelector('meta[name="app-page"]')?.content || '';
@@ -461,12 +551,14 @@ function route(){
   else if (h === 'guides') html = guides();
   else if (h === 'circle') html = circle();
   else if (h === 'ask') html = ask();
+  else if (h === 'contact') html = contact();
   else if (h === 'search') html = search(lastTerm);
   else if (h.startsWith('q-') && byId[h.slice(2)]) html = answer(byId[h.slice(2)]);
   else html = home();
   view.innerHTML = html;
   if (h.startsWith('q-') && byId[h.slice(2)]) { read.add(h); if (read.size === 3 && !nudged) showNudge(); }
   document.querySelectorAll('#nav a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + h));
+  document.querySelectorAll('dialog[open]').forEach(d => d.close());
   scrollTo(0, 0);
   fixLinks(document);
   wire(h);
@@ -490,11 +582,33 @@ function wire(h){
     if (e.target.closest('[data-feel]')) feel.innerHTML = '<span>Thank you for letting us know.</span>';
   });
   const af = $('#askForm');
-  if (af) af.addEventListener('submit', e => {
+  if (af) af.addEventListener('submit', async e => {
     e.preventDefault();
-    $('#askNote').textContent = 'Sorry, sending questions isn\u2019t switched on yet. Please check back soon.';
+    const note = $('#askNote'), btn = $('#askSend');
+    btn.disabled = true; note.textContent = 'Sending...';
+    const ok = await sendForm({ topic: 'Question for the app', area: $('#askSec').value, message: $('#askQ').value, email: $('#askEmail').value, _subject: 'Safe Answers app: new question' });
+    if (ok) af.reset();
+    note.textContent = ok ? 'Thank you. Your question has been sent to Caryn.' : 'Sorry, your question couldn\u2019t be sent. Please try again later.';
+    btn.disabled = false;
+  });
+  const cf = $('#contactForm');
+  if (cf) cf.addEventListener('submit', async e => {
+    e.preventDefault();
+    const note = $('#cNote'), btn = $('#cSend'), C = window.CONTACT || {};
+    btn.disabled = true; note.textContent = 'Sending...';
+    try {
+      const r = await fetch(C.formEndpoint, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: $('#cName').value, email: $('#cEmail').value, topic: $('#cTopic').value, message: $('#cMsg').value, service: 'Safe Answers app', _subject: 'Safe Answers app: ' + $('#cTopic').value }) });
+      if (!r.ok) throw new Error();
+      cf.reset();
+      note.textContent = 'Thank you. Your message has been sent, and Caryn will reply as soon as she can.';
+    } catch (err) {
+      note.textContent = 'Sorry, your message couldn\u2019t be sent. Please email ' + (C.email || 'Caryn') + ' instead.';
+    }
+    btn.disabled = false;
   });
 }
+if (BASE && 'serviceWorker' in navigator) navigator.serviceWorker.register(BASE + 'sw.js', { scope: BASE }).catch(() => {});
 addEventListener('hashchange', route);
 addEventListener('claude:export', e => e.detail.setRows('#view', ANSWERS.map(a => ({ Section: SEC[a.s].name, Topic: a.t, Question: a.q, 'Short answer': a.short, Members: a.member ? 'Yes' : 'No' }))));
 route();

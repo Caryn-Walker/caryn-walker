@@ -471,3 +471,14 @@ window.HELPLINES = [
     { name: "Find a free helpline in your country", num: "", url: "https://findahelpline.com" }
   ]}
 ];
+
+/* ---------------- CONTACT ----------------
+   formEndpoint: your Formspree form (same one your website uses).
+   Messages arrive marked "Safe Answers app".
+*/
+window.CONTACT = {
+  formEndpoint: "https://formspree.io/f/mbdngope",
+  email: "support@carynwalker.com",
+  whatsapp: "https://wa.me/447387612409",
+  bookUrl: "https://carynwalker.com/counselling.html"
+};
