@@ -194,6 +194,7 @@ window.ANSWERS = [
   body: [
     "The cycle of affection and cruelty creates a powerful attachment. When it stops, you can feel withdrawal: restlessness, longing, replaying memories, even physical aches.",
     "You might be grieving the person you thought they were, the future you planned, or the hope that they'd change. All of that is real loss, and it deserves gentleness.",
+    "You may also find you still feel on edge, even though you're out. Getting out of danger doesn\'t automatically teach your nervous system that you\'re safe. Being safe and feeling safe are not the same thing. Your body may need time, and gentle practice, to catch up with what your mind already knows.",
     "These feelings usually soften with time, distance and support. Missing someone and going back to them are two different things."
   ],
   tryThis: [
@@ -248,10 +249,11 @@ window.ANSWERS = [
   q: "How does childhood abuse affect me as an adult?",
   short: "It can shape how you see yourself, how safe you feel in your body, how you relate to others and how you handle stress. These effects make sense, and they can change.",
   body: [
-    "Children adapt to survive. If home was unsafe, you may have learned to stay alert, keep quiet, please others, or switch off your feelings. Those strategies protected you then, but they can cause problems now.",
+    "Children adapt to survive. If home was unsafe, you may have learned to stay alert, keep quiet, please others, or switch off your feelings. Those strategies protected you then, but they can cause problems now. A survival behaviour can make complete sense and still not be good for you now. It helped you get through childhood, but as an adult it may be holding you back. Both things can be true.",
     "Common effects in adulthood include anxiety, low mood, difficulty trusting people, feeling \"not good enough\", trouble with boundaries, people-pleasing, anger that seems to come from nowhere, and feeling numb or disconnected.",
     "Research on adverse childhood experiences links early trauma with higher rates of later physical and mental health problems. That isn't a life sentence. It means your struggles have a cause, and support can help.",
-    "Many survivors find that understanding why they react the way they do is the first real relief."
+    "Many survivors find that understanding why they react the way they do is the first real relief.",
+    "What happened to you was not your fault. You were a child, and you deserved to be kept safe."
   ],
   tryThis: [
     "Notice one pattern you've always blamed yourself for, and ask: how might this have protected me as a child?"
@@ -279,6 +281,7 @@ window.ANSWERS = [
   body: [
     "When a child lives with fear, their body's alarm system is switched on again and again. Over time it can get stuck on \"high alert\", or swing into shutting down. As an adult this can feel like jumpiness, tight muscles, a racing heart, or flatness and fatigue.",
     "Many survivors live with long-term physical symptoms such as digestive issues, chronic pain, headaches or disrupted sleep. Always see a doctor about physical symptoms. And know that the link between stress and the body is real, not \"all in your head\".",
+    "Getting out of danger doesn\'t automatically teach your nervous system that you\'re safe. Being safe and feeling safe are not the same thing. Your body may need time, and gentle practice, to catch up with what your mind already knows.",
     "Gentle body-based practices like slow breathing, movement, stretching and time in nature can help teach your nervous system that it's safe now."
   ],
   tryThis: [
@@ -292,6 +295,7 @@ window.ANSWERS = [
   short: "That's hypervigilance. You learned to scan for danger because you needed to. Your body hasn't yet learned that you're safe now.",
   body: [
     "If you grew up watching for moods, footsteps or tone of voice, your brain became very good at spotting threat. That skill doesn't switch off just because you've grown up.",
+    "Your adult life is happening now, in the present. But parts of your nervous system may still be responding to the past, as if it were still happening. Getting out of danger doesn\'t automatically teach your nervous system that you\'re safe. Being safe and feeling safe are not the same thing. Your body may need time, and gentle practice, to catch up with what your mind already knows.",
     "You might startle easily, struggle to relax, need to sit facing the door, or feel uneasy when things are calm, as if calm means something bad is coming.",
     "This can ease with practice and support. The aim isn't to stop noticing things, but to help your body tell the difference between then and now."
   ],
@@ -307,6 +311,7 @@ window.ANSWERS = [
   body: [
     "We usually hear about fight, flight and freeze. Fawning is another response: calming the threat by pleasing, agreeing or making yourself useful.",
     "As an adult it can look like struggling to say no, apologising for everything, not knowing what you want, or feeling responsible for other people's feelings.",
+    "A survival behaviour can make complete sense and still not be good for you now. It helped you get through childhood, but as an adult it may be holding you back. Both things can be true.",
     "Changing this starts small. Each time you notice a need of your own and honour it, you teach yourself that your needs matter too."
   ],
   tryThis: [
@@ -334,7 +339,7 @@ window.ANSWERS = [
   short: "Yes, both are normal. Anger can be a healthy sign that part of you knows you deserved better. Numbness is often the mind protecting you from too much at once.",
   body: [
     "Survivors may swing between rage, grief, guilt and numbness, sometimes in the same day. There's no right way to feel about what happened.",
-    "Anger is often a protective feeling. The aim isn't to get rid of it, but to express it safely: writing, physical exercise, or talking with someone who can hold it.",
+    "Anger is often a protective feeling. The aim isn't to get rid of it, but to express it safely: writing, physical exercise, or talking with someone who can hold it. And whatever you feel, remember: what happened to you was not your fault.",
     "Feeling nothing can be confusing, but it isn't coldness. Feelings often return gradually as you start to feel safer.",
     "If your feelings ever become overwhelming or frightening, reach out to a support line or a counsellor. You don't have to hold them alone."
   ],
@@ -409,25 +414,25 @@ window.GUIDES = [
   { id: "safe-exit", s: "n", title: "The safe exit plan", type: "Workbook · 16 pages", price: "Pay what you can", pwyc: true,
     blurb: "A step-by-step planner for leaving safely: documents, money, tech safety, where to go and what to say.", inside: ["A fill-in safety plan, with a one-page summary to photograph", "Documents and essentials checklist", "Phone, tracking and online safety checks", "Planning for money, children and pets", "Your plan for the day you leave, and the weeks after"],
     buyUrl: "" },
-  { id: "grey-rock", s: "n", title: "Grey rock and boundary scripts", type: "Phrasebook · 60+ scripts", price: "£9", soon: true,
+  { id: "grey-rock", s: "n", title: "Grey rock and boundary scripts", type: "Phrasebook · 60+ scripts · 15 pages", price: "£9",
     blurb: "Calm, ready-made replies for goading, guilt-trips, co-parenting messages and family pressure.", inside: ["60+ calm replies for goading, guilt-trips and accusations", "Grey rock message templates for co-parenting", "Scripts for family pressure and flying monkeys", "How to hold a boundary when they push back"],
     buyUrl: "" },
-  { id: "is-it-me", s: "n", title: "Is it me? Seeing the pattern", type: "Reflective journal · 30 prompts", price: "£9", soon: true,
+  { id: "is-it-me", s: "n", title: "Is it me? Seeing the pattern", type: "Reflective journal · 30 prompts · 19 pages", price: "£9",
     blurb: "Gentle prompts and checklists to help you see your relationship clearly and trust what you notice.", inside: ["30 reflective prompts", "Checklists to see the pattern clearly", "A two-week incident and feelings tracker", "Exercises to rebuild trust in what you notice"],
     buyUrl: "" },
-  { id: "family", s: "n", title: "Surviving the narcissistic family", type: "Guide · 28 pages", price: "£12", soon: true,
+  { id: "family", s: "n", title: "Surviving the narcissistic family", type: "Guide · 17 pages", price: "£12",
     blurb: "Holidays, visits, siblings, flying monkeys and deciding how much contact is right for you.", inside: ["Planning visits, holidays and family events", "Deciding how much contact is right for you", "Handling siblings and flying monkeys", "Scripts for setting limits with a parent"],
     buyUrl: "" },
-  { id: "rebuilding", s: "n", title: "Rebuilding after leaving", type: "30-day journal", price: "£12", soon: true,
+  { id: "rebuilding", s: "n", title: "Rebuilding after leaving", type: "30-day journal · 24 pages", price: "£12",
     blurb: "Daily pages for the first month after leaving: cravings, doubt, self-trust and small wins.", inside: ["30 days of short journal pages", "What to do when you miss them", "Handling contact attempts and hoovering", "Small daily steps to rebuild self-trust"],
     buyUrl: "" },
-  { id: "calm-body", s: "c", title: "Calm in your body", type: "Nervous system toolkit · 20 pages", price: "£12", soon: true,
+  { id: "calm-body", s: "c", title: "Calm in your body", type: "Nervous system toolkit · 16 pages", price: "£12",
     blurb: "Grounding, breathing and settling practices for hypervigilance, panic and shutdown.", inside: ["10 grounding and breathing practices", "A plan for panic, overwhelm and shutdown", "Understanding hypervigilance", "A daily nervous system check-in sheet"],
     buyUrl: "" },
-  { id: "feelings-map", s: "c", title: "Your feelings map", type: "Worksheets · 16 pages", price: "£7", soon: true,
+  { id: "feelings-map", s: "c", title: "Your feelings map", type: "Worksheets · 16 pages", price: "£7",
     blurb: "Name, understand and assess your feelings, with a feelings wheel and daily check-in sheets.", inside: ["A feelings wheel to print", "Daily check-in sheets", "Worksheets for anger, guilt and numbness", "How to tell what a feeling needs"],
     buyUrl: "" },
-  { id: "contact", s: "c", title: "Contact, less contact or no contact?", type: "Decision workbook · 22 pages", price: "£12", soon: true,
+  { id: "contact", s: "c", title: "Contact, less contact or no contact?", type: "Decision workbook · 16 pages", price: "£12",
     blurb: "Weigh your options about an abuser who's still in your life, and plan boundaries you can hold.", inside: ["Weighing up full, reduced or no contact", "Planning boundaries you can hold", "Preparing for, and recovering from, visits", "Thinking through confrontation safely"],
     buyUrl: "" }
 ];
