@@ -153,13 +153,30 @@ button{cursor:pointer}
 .guideCard .row{flex-wrap:wrap;gap:10px}
 .btn{white-space:nowrap}
 .btn.soon{background:transparent;color:var(--mute);border-color:var(--line);cursor:default}
+.gimg{display:block;margin:-6px -6px 6px}.gimg img{width:100%;aspect-ratio:210/297;object-fit:cover;object-position:top;border-radius:10px;display:block;box-shadow:0 6px 18px rgba(69,58,99,.18)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.tags span{font-size:13px;background:var(--soft);border:1px solid var(--line);color:var(--acc);border-radius:999px;padding:2px 10px}
+.peek{font-size:15px;color:var(--acc)}
+.every{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.every div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+.every b{display:block;font:500 19px Newsreader,Georgia,serif;margin-bottom:4px}
+@media(max-width:800px){.every{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gdetail{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.gcov img{width:100%;border-radius:12px;box-shadow:0 12px 30px rgba(69,58,99,.28);display:block}
+@media(max-width:700px){.gdetail{grid-template-columns:1fr}.gcov{max-width:240px}}
+.gets{list-style:none;padding:0;margin:0;columns:2;column-gap:28px}
+.gets li{break-inside:avoid;padding:8px 0 8px 28px;position:relative;border-bottom:1px solid var(--line)}
+.gets li::before{content:"\2713";position:absolute;left:0;top:9px;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+@media(max-width:700px){.gets{columns:1}}
+.peeks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:620px}
+.peeks img{width:100%;border-radius:8px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(69,58,99,.15);display:block}
+.tcover img{width:100%;border-radius:8px;display:block}
 .teaser{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:start;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:22px;margin:30px 0}
-.tcover{height:200px;border-radius:10px;display:flex;align-items:flex-end;padding:12px;color:var(--fg);font:400 19px/1.1 Newsreader,Georgia,serif;box-shadow:0 6px 18px rgba(69,58,99,.25)}
+.tcover{display:block;box-shadow:0 6px 18px rgba(69,58,99,.25);border-radius:8px}
 .instSteps li{margin:8px 0}
 .teaser ul{margin:8px 0 16px;padding-left:1.2em}.teaser li{margin:4px 0}
 .trow{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
 .trow a:not(.btn){font-size:15px;color:var(--acc)}
-@media(max-width:600px){.teaser{grid-template-columns:1fr}.tcover{height:110px}}
+@media(max-width:600px){.teaser{grid-template-columns:1fr}.tcover{max-width:150px}}
 .nudge{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:30;width:min(640px,calc(100% - 24px));display:flex;gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px 14px 14px 18px;box-shadow:0 10px 30px rgba(69,58,99,.25)}
 .nudge div{flex:1;font-size:15px}
 .nudge .x{flex:none}
@@ -309,12 +326,18 @@ const colour = s => s === 'n' ? 'var(--ng)' : 'var(--cg)';
 const buyBtn = (g, label) => g.soon
   ? `<span class="btn soon" aria-disabled="true">${esc(label)}</span>`
   : `<a class="btn" href="${g.buyUrl ? esc(g.buyUrl) : '#guides'}" ${g.buyUrl ? 'target="_blank" rel="noopener"' : ''} data-buy="${esc(g.title)}." data-url="${esc(g.buyUrl)}">${esc(label)}</a>`;
+const BASE_IMG = document.querySelector('meta[name="app-base"]')?.content || '';
+const COVER = (g, k) => `${BASE_IMG}covers/${g.id}-${k || 'cover'}.webp`;
+const tagRow = g => `<div class="tags">${(g.tags||[]).map(t => `<span>${esc(t)}</span>`).join('')}</div>`;
+const buyLabel = (g, long) => g.soon ? 'Coming soon' : g.pwyc ? (long ? 'Get your copy: ' + g.price.toLowerCase() : 'Get your copy') : (long ? 'Buy and download, ' + g.price : 'Buy and download');
 const guideCard = g => `<div class="guideCard">
-  <div class="cover" style="background:${colour(g.s)}">${esc(g.title)}</div>
+  <a class="gimg" href="#g-${g.id}"><img src="${COVER(g)}" alt="Cover of ${esc(g.title)}" loading="lazy"></a>
   <div class="meta">${esc(g.type)}</div>
+  ${tagRow(g)}
   <div>${esc(g.blurb)}</div>
+  <a class="peek" href="#g-${g.id}">See everything inside</a>
   <div class="row"><span class="price">${esc(g.price)}</span>
-  ${buyBtn(g, g.soon ? 'Coming soon' : g.pwyc ? 'Get your copy' : 'Buy and download')}</div>
+  ${buyBtn(g, buyLabel(g))}</div>
 </div>`;
 const sideCards = s => `<aside class="side">
   <div class="card"><h3>Need to talk to someone?</h3><p>Free, confidential helplines are open now.</p><button class="btn ghost" data-help>See helplines</button></div>
@@ -346,7 +369,7 @@ function home(){
   </div></section>
   <section class="band" style="background:var(--soft)"><div class="wrap">
     <h2>Guides you can keep</h2>
-    <p>Workbooks and toolkits to download, print and come back to.</p>
+    <p style="max-width:44em">Fill-in workbooks, worksheets, scripts and toolkits: much more than the free answers. Download, print, and keep them forever.</p>
     <div class="g3">${GUIDES.slice(0,4).map(guideCard).join('')}</div>
     <p style="margin-top:20px"><a class="btn ghost" href="#guides">See all ${GUIDES.length} guides</a></p>
   </div></section>`;
@@ -367,14 +390,15 @@ function section(s, topic){
 
 function teaser(g){
   return `<div class="teaser">
-    <div class="tcover" style="background:${colour(g.s)}">${esc(g.title)}</div>
+    <a class="tcover" href="#g-${g.id}"><img src="${COVER(g)}" alt="Cover of ${esc(g.title)}" loading="lazy"></a>
     <div>
       <p class="eye" style="color:var(--acc)">If this helped</p>
       <h2 style="font-size:24px">Go a little deeper with “${esc(g.title)}”</h2>
-      <p class="note" style="margin:0 0 6px">${esc(g.type)}</p>
+      <p class="note" style="margin:0 0 6px">${esc(g.type)}: a printable PDF that's yours to keep</p>
+      ${tagRow(g)}
       <ul>${(g.inside||[]).map(i => `<li>${esc(i)}</li>`).join('')}</ul>
-      <div class="trow">${buyBtn(g, g.soon ? 'Coming soon' : g.pwyc ? 'Get your copy: ' + g.price.toLowerCase() : 'Buy and download, ' + g.price)}
-      <a href="#circle">Members get 20% off</a></div>
+      <div class="trow">${buyBtn(g, buyLabel(g, true))}
+      <a href="#g-${g.id}">See everything inside</a></div>
     </div>
   </div>`;
 }
@@ -409,10 +433,40 @@ function guides(){
   return `<section class="band" style="background:var(--soft)"><div class="wrap">
     <div class="crumb"><a href="#home">Home</a> / Guides</div>
     <h1 style="font-size:clamp(32px,4.5vw,48px)">Guides to download and keep</h1>
-    <p>Practical workbooks, scripts and toolkits. Buy once, keep forever. Members get 20% off.</p>
+    <p style="max-width:44em">The free answers help you understand what's happening. The guides help you do something about it. Each one is a printable workbook you fill in, use and come back to.</p>
+    <div class="every">
+      <div><b>Fill-in pages</b>Worksheets, checklists, trackers and planners, with space to write</div>
+      <div><b>Practical tools</b>Step-by-step plans, scripts and practices you can use straight away</div>
+      <div><b>Yours to keep</b>A PDF to download, print or fill in on screen, as often as you like</div>
+      <div><b>Written with care</b>By counsellor Caryn Walker, with helplines in every guide</div>
+    </div>
     <p class="note" style="max-width:44em">Please note: purchases may show on bank statements and in your email, so only buy if that's safe for you.</p>
   </div></section>
   <section class="band"><div class="wrap">${part('n')}${part('c')}</div></section>`;
+}
+
+function guidePage(g){
+  const others = GUIDES.filter(x => x.s === g.s && x.id !== g.id).slice(0, 3);
+  return `<section class="band" style="background:var(--soft)"><div class="wrap gdetail">
+    <div class="gcov"><img src="${COVER(g)}" alt="Cover of ${esc(g.title)}"></div>
+    <div>
+      <div class="crumb"><a href="#home">Home</a> / <a href="#guides">Guides</a> / ${esc(g.title)}</div>
+      <h1 style="font-size:clamp(30px,4vw,44px)">${esc(g.title)}</h1>
+      <p class="note" style="margin:0 0 8px">${esc(g.type)} · printable PDF, yours to keep</p>
+      ${tagRow(g)}
+      <p style="font-size:19px;max-width:34em">${esc(g.blurb)}</p>
+      <p style="max-width:34em"><b>Who it's for:</b> ${esc(g.forWho||'')}</p>
+      <div class="trow" style="margin-top:14px"><span class="price">${esc(g.price)}</span>${buyBtn(g, buyLabel(g))}</div>
+      <p class="note" style="margin-top:10px">Purchases may show on bank statements and in your email, so only buy if that's safe for you.</p>
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap cols"><div>
+    <h2>What you get</h2>
+    <ul class="gets">${(g.includes||[]).map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+    <h2 style="margin-top:30px">Look inside</h2>
+    <div class="peeks"><img src="${COVER(g,'p1')}" alt="A page from ${esc(g.title)}" loading="lazy"><img src="${COVER(g,'p2')}" alt="Another page from ${esc(g.title)}" loading="lazy"></div>
+    ${others.length ? `<h2 style="margin-top:30px">You might also like</h2><div class="g3">${others.map(guideCard).join('')}</div>` : ''}
+  </div>${sideCards(g.s)}</div></section>`;
 }
 
 function circle(){
@@ -556,6 +610,7 @@ function route(){
   if (h === 'narcissistic') html = section('n');
   else if (h === 'survivors') html = section('c');
   else if (h === 'guides') html = guides();
+  else if (h.startsWith('g-') && guide[h.slice(2)]) html = guidePage(guide[h.slice(2)]);
   else if (h === 'circle') html = circle();
   else if (h === 'ask') html = ask();
   else if (h === 'contact') html = contact();
