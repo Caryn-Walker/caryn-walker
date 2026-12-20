@@ -36,6 +36,12 @@ window.SECTIONS = [
     name: "Childhood abuse survivors",
     tag: "Understanding how childhood abuse shapes adult life",
     topics: ["How it affects you", "Invisible scars", "Body and mind", "Understanding your feelings", "When the abuser is still in your life", "Healing"]
+  },
+  {
+    id: "k",
+    name: "Keeping children safe",
+    tag: "For parents, carers and anyone worried about a child",
+    topics: ["Signs to look for", "What children don't say", "Talking with a child", "If a child tells you", "Teaching body safety", "Boundaries and saying no", "If you're a survivor too"]
   }
 ];
 
@@ -584,7 +590,181 @@ window.ANSWERS = [
     "Building a life that feels safe and your own"
   ],
   guide: "calm-body"
-}
+},
+
+/* ---------------- KEEPING CHILDREN SAFE ---------------- */
+{
+  id: "signs-a-child-is-being-abused", s: "k", t: "Signs to look for", approved: true,
+  seoTitle: "Signs a child is being abused: what to look for",
+  alsoAsked: ["How can I tell if a child is being abused?", "Signs of child abuse"],
+  q: "What are the signs that a child might be being abused?",
+  short: "There's rarely one clear sign. Look for changes: in behaviour, mood, sleep, eating, school, or how a child reacts to a particular person or place. A pattern matters more than any single thing.",
+  body: ["Every child is different, and many of these signs can have other causes, such as bullying, illness or a change at home. That's why it helps to notice patterns over time, rather than jumping to conclusions from one moment.",
+    "Changes in behaviour can include becoming withdrawn, anxious or clingy, sudden anger or aggression, going back to younger behaviour such as bedwetting or thumb-sucking, trouble sleeping, nightmares, or changes in eating.",
+    "Physical signs can include injuries that aren't explained, or explanations that don't fit, and a child who often seems hungry, unwashed or unwell without care.",
+    "Watch, too, for a child who seems frightened of a particular adult or place, doesn't want to go home or be left with someone, has new gifts or money they can't explain, or shows knowledge about adult behaviour that isn't right for their age.",
+    "You don't need to be certain to act. If something feels wrong, trust that feeling and talk to someone who can help you decide what to do."],
+  tryThis: ["Start a private note of what you notice, with dates: what happened, what the child said or did, and anything that worried you. Keep it somewhere only you can see. It will help you, and anyone you speak to, see the pattern."],
+  safety: true, guide: "children-safe"
+},
+{
+  id: "what-does-grooming-look-like", s: "k", t: "Signs to look for", approved: true,
+  seoTitle: "What does grooming look like? Signs an adult may be grooming a child",
+  alsoAsked: ["Signs of child grooming", "How do abusers groom children and families?"],
+  q: "What does grooming look like?",
+  short: "Grooming is when someone builds trust with a child, and often with their family, so they can abuse them and keep it hidden. It usually looks like kindness at first.",
+  body: ["Grooming happens slowly, which is why it's so hard to spot. The person is often someone the family knows and likes: a relative, a family friend, a coach, a neighbour, or someone online.",
+    "Warning signs can include an adult who gives one child special attention or gifts, looks for reasons to be alone with them, offers to babysit or give lifts a lot, or treats the child as older than they are.",
+    "Secrets are often part of it. The child may be told \"this is just between us\", or made to feel special, chosen or responsible. Later, they may be made to feel they'll be in trouble, or that no one will believe them.",
+    "Groomers often win over the adults too, so that the family trusts them, and so that if the child does speak up, it's hard to believe. If you've been fooled, that isn't your failure. It's how grooming is designed to work.",
+    "Online grooming follows the same pattern, through games, apps and messages, often with someone pretending to be younger."],
+  tryThis: ["Make \"no secrets from me, only surprises\" a family rule for every adult, not just for strangers. Then notice anyone who pushes back against it."],
+  safety: false, guide: "children-safe"
+},
+{
+  id: "what-children-dont-say", s: "k", t: "What children don't say", approved: true,
+  seoTitle: "How children show abuse without words",
+  alsoAsked: ["What is my child trying to tell me?", "How do children show they are being hurt?"],
+  q: "What might a child be telling me without words?",
+  short: "Children often show what they can't say. Changes in play, drawings, sleep, body, or how they react to certain people can be their way of telling you something is wrong.",
+  body: ["Young children may not have the words, and older children may have been told to keep quiet, or feel ashamed or afraid. So the message often comes out in other ways.",
+    "It might be in their play or drawings, acting out things they've seen or experienced. It might be in their body: tummy aches, headaches, or tiredness with no clear cause. It might be in sleep, with nightmares or fear of the dark or of bedtime.",
+    "It might be in their reactions: going quiet or freezing around one person, getting upset before certain visits, not wanting to be changed or bathed by someone, or suddenly hiding their body.",
+    "And sometimes it comes as a small test. A child may say something half-way, like \"I don't like it at Uncle's\" or \"Do you have to keep a secret if you promised?\", to see how you react before saying more.",
+    "How you respond to those small moments matters. Calm interest, not alarm, shows a child it's safe to say more."],
+  tryThis: ["When a child says something half-way, stay calm and curious. Try: \"Thank you for telling me. Can you tell me a bit more about that?\" Then listen, without guessing or putting words in their mouth."],
+  safety: false, guide: "children-safe"
+},
+{
+  id: "why-children-dont-tell", s: "k", t: "What children don't say", approved: true,
+  seoTitle: "Why don't children tell anyone they are being abused?",
+  alsoAsked: ["Why didn't my child tell me?", "Why do abused children stay silent?"],
+  q: "Why don't children tell anyone?",
+  short: "Most children don't tell, or tell years later. They may be afraid, ashamed, confused, told it's a secret, or trying to protect someone they love. It's never because they didn't want help.",
+  body: ["Many children don't know that what's happening is wrong, especially if it started when they were very young, or the person is someone they love and trust.",
+    "Others know it's wrong but are frightened: of being blamed, of not being believed, of getting the person in trouble, or of threats that have been made to them.",
+    "Many are told that if they tell, the family will break up, someone will go to prison, or a parent will be hurt or leave. The child is made to feel responsible for whatever happens next. That is a heavy weight no child should carry, and it keeps a great many children silent.",
+    "Shame keeps many children quiet. Abusers often make a child feel responsible, or that they \"let it happen\". Children also pick up on whether the adults around them can cope with hard things.",
+    "Some children do try to tell, in small or unclear ways, and stop if the first try isn't noticed or goes badly.",
+    "If you're an adult who never told, or told and wasn't believed, please hear this: what happened to you wasn't your fault, and staying silent was a way of surviving."],
+  tryThis: ["Tell children often, and before anything is wrong: \"You can tell me anything, even if someone said it's a secret, and even if you think you'll be in trouble. I'll always want to know.\""],
+  safety: false, guide: "children-safe"
+},
+{
+  id: "talking-to-a-child-you-are-worried-about", s: "k", t: "Talking with a child", approved: true,
+  seoTitle: "How to talk to a child you're worried about",
+  alsoAsked: ["How do I ask a child if they are being abused?", "How to start a conversation with a child about abuse"],
+  q: "How do I talk to a child I'm worried about?",
+  short: "Choose a calm, private, everyday moment, ask open questions, and listen far more than you talk. Your aim is to make it safe for them to share, not to get answers.",
+  body: ["Children often talk most easily side by side rather than face to face: in the car, on a walk, while drawing or cooking together. It feels less like being questioned.",
+    "Start gently and openly. \"You've seemed a bit sad lately. Is anything worrying you?\" or \"How are things at your dad's?\" leave room for them to choose what to say.",
+    "Try not to ask leading questions, such as \"Did Uncle touch you?\" They can frighten a child, and if this ever goes further, leading questions can make what the child says harder to use.",
+    "Keep your face and voice as calm as you can, even if you feel shocked. Children watch closely, and if they see you upset, they may stop talking to protect you.",
+    "If they don't want to talk, that's okay. Let them know the door is always open, and try again another day. Pressure tends to close children up."],
+  tryThis: ["Plan one calm moment this week, side by side, and use one open question: \"Is there anything that's been on your mind?\" Then just listen."],
+  safety: false, guide: "children-safe"
+},
+{
+  id: "if-a-child-tells-you", s: "k", t: "If a child tells you", approved: true,
+  seoTitle: "What to do if a child tells you they are being abused",
+  alsoAsked: ["My child told me they were abused, what do I do?", "What to say when a child discloses abuse"],
+  q: "What should I do if a child tells me they're being abused?",
+  short: "Stay calm, listen, believe them, and tell them they've done the right thing. Don't promise to keep it a secret. Then get help: call the police if they're in danger now, or speak to the NSPCC or children's services.",
+  body: ["How you respond in this moment matters enormously. A child who is believed and comforted the first time they tell is far more likely to keep talking, and to heal.",
+    "Let them talk in their own words. Don't push for details or ask lots of questions; that's for the professionals. Your job is to listen and to make them feel safe.",
+    "Tell them clearly: \"I believe you. You've done the right thing telling me. This is not your fault.\"",
+    "Don't promise to keep it secret, even if they ask. Be honest and gentle: \"I can't keep this a secret, because I need to help keep you safe. I'll only tell people who can help.\"",
+    "Don't confront the person they've named. It can put the child, and you, at greater risk, and can make it harder for the police and social workers to protect them.",
+    "Write down what they said, in their words, as soon as you can, with the date and time. Then get help the same day."],
+  tryThis: ["If the child is in danger right now, call 999 in the UK or 911 in the US.",
+    "In the UK, call the NSPCC Helpline on 0808 800 5000, contact your local council's children's services, or call 101 for the police if it isn't an emergency. In the US, call Childhelp on 1-800-422-4453.",
+    "Write down exactly what the child said, in their own words, with the date and time.",
+    "Keep the child close and safe, and don't let them be alone with the person they've named.",
+    "Look after yourself too. Hearing this is a shock, and you deserve support as well."],
+  safety: true, guide: "children-safe"
+},
+{
+  id: "worried-but-not-sure", s: "k", t: "If a child tells you", approved: true,
+  seoTitle: "Worried about a child but not sure? What to do next",
+  alsoAsked: ["What if I report abuse and I'm wrong?", "Should I report my concerns about a child?"],
+  q: "What if I'm worried but I'm not sure?",
+  short: "You don't need proof to ask for advice. In the UK, the NSPCC Helpline (0808 800 5000) talks to anyone worried about a child, and you can contact them without giving your name.",
+  body: ["Many people hold back because they're afraid of being wrong, of causing trouble, or of upsetting a family they know. Those feelings are natural.",
+    "But you don't have to decide on your own whether abuse is happening. That's what child protection professionals are for. Sharing a worry is not an accusation; it's asking someone with experience to look.",
+    "If you stay quiet and you were right, a child may go on being hurt. If you speak up and you were wrong, a family may have a difficult conversation. Children can't protect themselves; they need the adults around them to notice.",
+    "If you work with children, for example in a school, club or nursery, tell your safeguarding lead as well."],
+  tryThis: ["Write down what's worrying you, with dates, then call the NSPCC Helpline on 0808 800 5000 or use the NSPCC's online form, and talk it through. In the US, call Childhelp on 1-800-422-4453."],
+  safety: true, guide: "children-safe"
+},
+{
+  id: "teaching-body-safety", s: "k", t: "Teaching body safety", approved: true,
+  seoTitle: "How to teach your child body safety",
+  alsoAsked: ["How do I talk to my child about private parts?", "What is the NSPCC PANTS rule?"],
+  q: "How do I teach my child about body safety?",
+  short: "Little and often, calmly, in everyday moments. Children need to know their body belongs to them, which parts are private, that they can say no, and that they should always tell you if something worries them.",
+  body: ["Body safety doesn't have to be one big, scary talk. It works best as small, matter-of-fact conversations from a young age, at bath time, getting dressed, or while reading a story.",
+    "Use the proper names for body parts, including private parts. It helps children speak clearly if something happens, and it tells them these parts aren't shameful or secret.",
+    "Teach that the parts covered by underwear are private. No one should ask to see or touch them, or ask the child to see or touch theirs. Sometimes a doctor, nurse or parent may need to help, but they should explain why and ask first.",
+    "Teach that their body belongs to them, that they can say no, and that they will never be in trouble for telling you something, even if someone told them to keep it secret.",
+    "In the UK, the NSPCC's free \"Talk PANTS\" resources, including a children's song with a friendly dinosaur, make this easy and fun. You'll find them at nspcc.org.uk/pants."],
+  tryThis: ["At bath time or bedtime this week, ask: \"Whose body is this?\" and let them answer \"Mine!\" It's a small, cheerful way to start."],
+  safety: false, guide: "children-safe"
+},
+{
+  id: "secrets-and-surprises", s: "k", t: "Teaching body safety", approved: true,
+  seoTitle: "Secrets and surprises: teaching children the difference",
+  alsoAsked: ["How do I teach my child about good and bad secrets?"],
+  q: "How do I teach the difference between secrets and surprises?",
+  short: "A surprise is fun, is for a short time, and everyone finds out soon, like a birthday present. A secret is kept from others, sometimes forever, and can make you feel worried. Children should never keep secrets from you.",
+  body: ["Abuse depends on secrecy, so this is one of the most protective things you can teach.",
+    "Explain it simply. Surprises make people happy and end soon: \"We're not telling Grandma about her cake until her birthday.\" Secrets are meant to be kept and can feel uncomfortable, scary or confusing.",
+    "Make it a family rule that adults should never ask a child to keep a secret from their parents or carers. If anyone does, that's something to tell you about straight away, and they won't be in trouble.",
+    "Model it yourself. Use the word \"surprise\" for fun things, and avoid saying \"it's our little secret\", even playfully."],
+  tryThis: ["Play a quick \"secret or surprise?\" game in the car or at tea: \"A present for Dad?\" \"Someone says don't tell Mum they hurt you?\" Let your child decide, and praise them for telling."],
+  safety: false, guide: "children-safe"
+},
+{
+  id: "teaching-children-they-can-say-no", s: "k", t: "Boundaries and saying no", approved: true,
+  seoTitle: "How to teach children boundaries and that they can say no",
+  alsoAsked: ["Should I make my child hug relatives?", "Teaching children consent"],
+  q: "How do I teach my child they're allowed to say no?",
+  short: "By respecting their no at home. If a child learns that their no is listened to with tickling, hugs and kisses, they learn their body is theirs and that their feelings count.",
+  body: ["Children learn boundaries mostly from what happens to them, not from what we tell them.",
+    "Try not to make children hug or kiss relatives or friends. A wave, a high five, or just saying hello is fine. This teaches that affection is always their choice.",
+    "Stop tickling or rough play when they say stop, even if they're laughing. It shows them that \"stop\" works.",
+    "Teach them to notice their \"uh-oh\" feeling, the tummy or tight feeling that something isn't right, and that it's always okay to listen to it, leave, and tell a grown-up.",
+    "Let them practise saying no out loud, firmly and without having to be polite: \"No. Stop. I don't like that.\" Children are often taught to be good and obedient to adults. They also need permission not to be."],
+  tryThis: ["Next time a relative asks for a hug, offer your child another way out loud: \"Would you like to give Auntie a high five or a wave?\" And back them up, whatever they choose."],
+  safety: false, guide: "children-safe"
+},
+{
+  id: "safe-adults", s: "k", t: "Boundaries and saying no", approved: true,
+  seoTitle: "Helping your child know their safe adults",
+  alsoAsked: ["Who should my child talk to if something is wrong?"],
+  q: "How do I help my child know who their safe adults are?",
+  short: "Help your child choose a few trusted grown-ups they could tell if something was wrong, both at home and outside it, and remind them to keep telling until someone helps.",
+  body: ["Children are often hurt by someone close to them. That's why it helps for them to have more than one safe adult, including some outside the family, such as a teacher, a grandparent or a family friend.",
+    "Let your child choose. Ask, \"Who are the grown-ups you feel safe with and could talk to?\" and talk about why.",
+    "Teach them to keep telling. If the first person doesn't listen or doesn't help, they should tell another, and another, until someone does.",
+    "Older children can also be told about Childline (0800 1111 in the UK), which is free, confidential and open to children about anything that worries them."],
+  tryThis: ["Draw around your child's hand and, on each finger, write or draw one safe adult they choose. Stick it somewhere they'll see it."],
+  safety: false, guide: "children-safe"
+},
+{
+  id: "protecting-children-as-a-survivor", s: "k", t: "If you're a survivor too", approved: true, book: true,
+  seoTitle: "I was abused as a child. How do I protect my own children?",
+  alsoAsked: ["Parenting after childhood abuse", "How do I stop my trauma affecting my children?"],
+  q: "I was abused as a child. How do I protect my children without passing on my fear?",
+  short: "Your experience can make you a deeply protective parent. The aim is to keep your children safe from real risks while healing your own fear, so they grow up feeling safe, not frightened.",
+  body: ["Many survivors are fiercely aware of risks other parents miss. That awareness is a gift to your children. It's also natural for parenting to stir up your own memories, especially when your child reaches the age you were when it happened.",
+    "Getting out of danger doesn't automatically teach your nervous system that you're safe. So you may feel fear in your body even when your children are safe. That doesn't mean something is wrong; it means part of you is still responding to your past.",
+    "Children pick up on our fear, but they also learn from how we handle it. You can teach body safety calmly, as ordinary family rules, without needing to share your own story with them.",
+    "It may help to have someone to talk to about your own past, so your children's safety plans come from a calm place rather than from old panic. What happened to you wasn't your fault, and you deserve support too.",
+    "If someone who abused you is still around your family, you're allowed to keep your children away from them, whatever anyone else thinks."],
+  tryThis: ["When fear rises about your child, pause and ask yourself: \"Is this a risk happening now, or is it my past?\" If it's now, act. If it's the past, breathe, ground yourself, and come back to the present before you decide."],
+  safety: false, guide: "children-safe"
+},
+
 ];
 
 /* ---------------- PAID GUIDES (PDFs) ----------------
@@ -648,7 +828,12 @@ window.GUIDES = [
     blurb: "Weigh your options about an abuser who's still in your life, and plan boundaries you can hold.", inside: ["Weighing up full, reduced or no contact", "Planning boundaries you can hold", "Preparing for, and recovering from, visits", "Thinking through confrontation safely"],
     tags: ["Decision workbook", "Worksheets", "Scripts"], forWho: "For adult survivors whose abuser is still part of their life.",
     includes: ["Where you are now: a rating and reflection page", "Your four options, with what each may give and cost", "A \"weighing it up\" table", "What matters most to me, and my non-negotiables", "Gentle answers to the most common worries", "Boundaries you can hold: \"If you…, I will…\" planner", "Wording for reducing contact, or stepping back", "Visit plan, and after-visit care", "Thinking through confrontation, with a worksheet", "\"Whatever you choose\" decision page"],
-    buyUrl: "" }
+    buyUrl: "" },
+  { id: "children-safe", s: "k", title: "Keeping Children Safe", type: "Workbook · 17 pages", price: "£9",
+    blurb: "Spot the signs, talk with children, know what to do if a child tells you, and teach body safety at home.", inside: ["A signs checklist and private log", "Conversation starters by age", "What to say if a child tells you", "Body safety and boundaries activities"],
+    tags: ["Workbook", "Checklists", "Activities"], forWho: "For parents, grandparents, carers and anyone who cares for children.",
+    includes: ["Signs to look for: a calm checklist", "A private \"what I've noticed\" log", "Grooming: the pattern to watch for", "Conversation starters for under-5s, 5 to 11s and teenagers", "If a child tells you: what to say and do, on one page to keep", "Who to call, in the UK and US", "Body safety in everyday moments", "Secrets or surprises? A game to play together", "My safe adults hand", "Our family body rules, to fill in together", "For survivor parents: fear from now, or from then?", "Helplines"],
+    buyUrl: "" },
 ];
 
 /* ---------------- MEMBERSHIP ----------------
@@ -680,6 +865,8 @@ window.HELPLINES = [
     { name: "National Domestic Abuse Helpline (Refuge), 24 hours, free", num: "0808 2000 247", url: "https://www.nationaldahelpline.org.uk" },
     { name: "Men's Advice Line, for men experiencing domestic abuse", num: "0808 801 0327", url: "https://mensadviceline.org.uk" },
     { name: "NAPAC, for adult survivors of childhood abuse", num: "0808 801 0331", url: "https://napac.org.uk" },
+    { name: "NSPCC Helpline, if you're worried about a child", num: "0808 800 5000", url: "https://www.nspcc.org.uk/keeping-children-safe/reporting-abuse/" },
+    { name: "Childline, for children and young people, free", num: "0800 1111", url: "https://www.childline.org.uk" },
     { name: "Samaritans, 24 hours, for anyone struggling", num: "116 123", url: "https://www.samaritans.org" }
   ]},
   { region: "US", items: [

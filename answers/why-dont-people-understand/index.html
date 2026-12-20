@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
 /* Colours and fonts match carynwalker.com */
-:root{color-scheme:light;--bg:#faf7f2;--ink:#453a63;--mute:#807596;--line:#e9e3ee;--soft:#f3eef7;--n:#71589e;--nd:#5b4c88;--ng:linear-gradient(160deg,#8a76b6,#5b4c88);--c:#4c5484;--cd:#4c5484;--cg:linear-gradient(160deg,#7079b6,#4c5484);--hero:linear-gradient(158deg,#6b5b9a,#4a3d73);--fg:#f7f3fc;--warm:#e0c079;--acc:#71589e;--hot:#c0476b}
+:root{color-scheme:light;--bg:#faf7f2;--ink:#453a63;--mute:#807596;--line:#e9e3ee;--soft:#f3eef7;--n:#71589e;--nd:#5b4c88;--ng:linear-gradient(160deg,#8a76b6,#5b4c88);--c:#4c5484;--cd:#4c5484;--cg:linear-gradient(160deg,#7079b6,#4c5484);--kg:linear-gradient(160deg,#a07aa9,#6a4c7c);--hero:linear-gradient(158deg,#6b5b9a,#4a3d73);--fg:#f7f3fc;--warm:#e0c079;--acc:#71589e;--hot:#c0476b}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
@@ -69,6 +69,7 @@ button{cursor:pointer}
     <nav class="nav" id="nav">
       <a href="#narcissistic">Narcissistic abuse</a>
       <a href="#survivors">Childhood abuse</a>
+      <a href="#children">Keeping children safe</a>
       <a href="#guides">Guides</a>
       <a href="#circle">Membership</a>
       <a href="#contact">Contact</a>
@@ -106,7 +107,9 @@ button{cursor:pointer}
 .sec h2{font-size:clamp(32px,4vw,46px);font-weight:400}
 .sec p{opacity:.9;max-width:28em}
 .sec .go{display:inline-block;margin-top:10px;font-weight:600;border-bottom:2px solid var(--warm)}
-.sec.n{background:var(--ng)}.sec.c{background:var(--cg)}
+.sec.n{background:var(--ng)}.sec.c{background:var(--cg)}.sec.k{background:var(--kg)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}}
 .list{list-style:none;padding:0;margin:0}
 .list li{border-top:1px solid var(--line)}
 .list a{display:flex;justify-content:space-between;gap:12px;padding:14px 4px;text-decoration:none;align-items:center}
@@ -115,7 +118,7 @@ button{cursor:pointer}
 .crumb{font-size:15px;color:var(--mute);margin-bottom:10px}
 .crumb a{color:var(--mute)}
 .secHead{color:var(--fg)}
-.secHead.n{background:var(--ng)}.secHead.c{background:var(--cg)}
+.secHead.n{background:var(--ng)}.secHead.c{background:var(--cg)}.secHead.k{background:var(--kg)}
 .secHead h1{font-size:clamp(32px,4.5vw,48px)}
 .secHead .crumb,.secHead .crumb a{color:rgba(255,255,255,.8)}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
@@ -240,6 +243,7 @@ footer a{display:block;padding:4px 0}
       <h3>Explore</h3>
       <a href="#narcissistic">Narcissistic abuse</a>
       <a href="#survivors">Childhood abuse survivors</a>
+      <a href="#children">Keeping children safe</a>
       <a href="#guides">Downloadable guides</a>
       <a href="#circle">Membership</a>
       <a href="#ask">Ask a question</a>
@@ -288,8 +292,8 @@ if (window.BRAND_LOGO) $('#logo').src = BRAND_LOGO;
 if (window.BRAND_PORTRAIT) $('#portrait').src = BRAND_PORTRAIT;
 const heroHTML = view.innerHTML;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SEC = { n: SECTIONS[0], c: SECTIONS[1] };
-const slug = { n: 'narcissistic', c: 'survivors' };
+const SEC = { n: SECTIONS[0], c: SECTIONS[1], k: SECTIONS[2] };
+const slug = { n: 'narcissistic', c: 'survivors', k: 'children' };
 const byId = Object.fromEntries(ANSWERS.map(a => [a.id, a]));
 const guide = Object.fromEntries(GUIDES.map(g => [g.id, g]));
 
@@ -331,7 +335,7 @@ document.addEventListener('click', e => {
 /* ---------- pieces ---------- */
 const lockTag = a => a.member ? '<span class="lock">Members</span>' : '';
 const qList = arr => `<ul class="list">${arr.map(a => `<li><a href="#q-${a.id}"><span>${esc(a.q)}</span>${lockTag(a)}</a></li>`).join('')}</ul>`;
-const colour = s => s === 'n' ? 'var(--ng)' : 'var(--cg)';
+const colour = s => ({ n: 'var(--ng)', c: 'var(--cg)', k: 'var(--kg)' })[s];
 const buyBtn = (g, label) => g.soon
   ? `<span class="btn soon" aria-disabled="true">${esc(label)}</span>`
   : `<a class="btn" href="${g.buyUrl ? esc(g.buyUrl) : '#guides'}" ${g.buyUrl ? 'target="_blank" rel="noopener"' : ''} data-buy="${esc(g.title)}." data-url="${esc(g.buyUrl)}">${esc(label)}</a>`;
@@ -360,14 +364,16 @@ function home(){
   const pick = s => ANSWERS.filter(a => a.s === s && !a.member).slice(0, 5);
   return heroHTML + `
   <section class="band"><div class="wrap">
-    <div class="grid2">
+    <div class="grid3">
       <a class="sec n" href="#narcissistic"><p class="eye">For partners and families</p><h2>${SEC.n.name}</h2><p>Recognising it, living with it, reacting to goading, leaving safely, and narcissistic family members.</p><span class="go">${ANSWERS.filter(a=>a.s==='n').length} answers</span></a>
       <a class="sec c" href="#survivors"><p class="eye">For adult survivors</p><h2>${SEC.c.name}</h2><p>How childhood abuse affects your body, mind and feelings, and coping when the abuser is still in your life.</p><span class="go">${ANSWERS.filter(a=>a.s==='c').length} answers</span></a>
+      <a class="sec k" href="#children"><p class="eye">For parents and carers</p><h2>${SEC.k.name}</h2><p>Signs to look for, what children don't say, what to do if a child tells you, and teaching body safety.</p><span class="go">${ANSWERS.filter(a=>a.s==='k').length} answers</span></a>
     </div>
   </div></section>
-  <section class="band" style="padding-top:0"><div class="wrap grid2">
+  <section class="band" style="padding-top:0"><div class="wrap grid3">
     <div><h2>Most asked: narcissistic abuse</h2>${qList(pick('n'))}</div>
     <div><h2>Most asked: childhood abuse</h2>${qList(pick('c'))}</div>
+    <div><h2>Most asked: keeping children safe</h2>${qList(pick('k'))}</div>
   </div></section>
   <section class="band" data-install-band style="padding-top:0"><div class="wrap">
     <div class="installCard">
@@ -452,7 +458,7 @@ function guides(){
     </div>
     <p class="note" style="max-width:44em">Please note: purchases may show on bank statements and in your email, so only buy if that's safe for you.</p>
   </div></section>
-  <section class="band"><div class="wrap">${part('n')}${part('c')}</div></section>`;
+  <section class="band"><div class="wrap">${part('n')}${part('c')}${part('k')}</div></section>`;
 }
 
 function guidePage(g){
@@ -486,7 +492,7 @@ function circle(){
     <p style="max-width:40em">Start free. Join ${esc(MEMBERSHIP.name)} when you want deeper answers and a growing library of guides.</p>
     <div class="tiers" style="margin-top:24px">
       <div class="tier"><h2>Free</h2><div class="price">£0</div>
-        <ul><li>${ANSWERS.filter(a=>!a.member).length} answers across both sections</li><li>A first step to try with every answer</li><li>Helplines and safety information</li><li>Buy any guide individually</li></ul>
+        <ul><li>${ANSWERS.filter(a=>!a.member).length} answers across all three sections</li><li>A first step to try with every answer</li><li>Helplines and safety information</li><li>Buy any guide individually</li></ul>
         <a class="btn ghost" href="#home">Keep browsing</a></div>
       <div class="tier pro"><h2>${esc(MEMBERSHIP.name)}</h2><div class="price">${esc(MEMBERSHIP.price)} <span style="font-size:18px">/ ${esc(MEMBERSHIP.per)}</span></div>
         <ul>${MEMBERSHIP.perks.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
@@ -504,7 +510,7 @@ function ask(){
     <p style="max-width:40em">Can't find what you need? Send your question. Caryn reads every one and adds answers to the library. Please don't include names or details that could identify you or anyone else.</p>
     <form class="ask" id="askForm">
       <div><label for="askSec">Which area is it about?</label>
-        <select id="askSec"><option>Narcissistic abuse</option><option>Childhood abuse</option><option>Not sure</option></select></div>
+        <select id="askSec"><option>Narcissistic abuse</option><option>Childhood abuse</option><option>Keeping children safe</option><option>Not sure</option></select></div>
       <div><label for="askQ">Your question</label><textarea id="askQ" required placeholder="Type your question here"></textarea></div>
       <div><label for="askEmail">Email (optional, to hear when it's answered)</label>
         <input id="askEmail" type="email" placeholder="Use an address only you can see"></div>
@@ -619,6 +625,7 @@ function route(){
   let html;
   if (h === 'narcissistic') html = section('n');
   else if (h === 'survivors') html = section('c');
+  else if (h === 'children') html = section('k');
   else if (h === 'guides') html = guides();
   else if (h.startsWith('g-') && guide[h.slice(2)]) html = guidePage(guide[h.slice(2)]);
   else if (h === 'circle') html = circle();
@@ -645,7 +652,7 @@ function wire(h){
   const tabs = $('#tabs');
   if (tabs) tabs.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    const s = h === 'survivors' ? 'c' : 'n';
+    const s = h === 'survivors' ? 'c' : h === 'children' ? 'k' : 'n';
     view.innerHTML = section(s, b.dataset.topic || null);
     wire(h);
   });
