@@ -5,10 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How do I understand and make sense of my own feelings? | Caryn Walker</title>
 <link rel="canonical" href="https://carynwalker.com/answers/assessing-my-feelings/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Safe Answers · Caryn Walker">
+<meta property="og:url" content="https://carynwalker.com/answers/assessing-my-feelings/">
 <meta property="og:title" content="How do I understand and make sense of my own feelings? | Caryn Walker">
 <meta property="og:description" content="Start by noticing and naming feelings without judging them. Many survivors were taught their feelings were wrong or dangerous, so this is a skill you&#39;re...">
+<meta property="og:image" content="https://carynwalker.com/answers/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="app-base" content="/answers/">
 <meta name="app-page" content="q-assessing-my-feelings">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How do I understand and make sense of my own feelings?","description":"Start by noticing and naming feelings without judging them. Many survivors were taught their feelings were wrong or dangerous, so this is a skill you're learning, not something you've failed at.","author":{"@type":"Person","name":"Caryn Walker","jobTitle":"Counsellor and life coach","url":"https://carynwalker.com"},"publisher":{"@type":"Person","name":"Caryn Walker","url":"https://carynwalker.com"},"mainEntityOfPage":"https://carynwalker.com/answers/assessing-my-feelings/","image":"https://carynwalker.com/answers/og.jpg","inLanguage":"en-GB","about":"Childhood abuse survivors","keywords":"How do I understand and make sense of my own feelings?"}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Start by noticing and naming feelings without judging them. Many survivors were taught their feelings were wrong or dangerous, so this is a skill you&#39;re...">
 <link rel="manifest" href="/answers/manifest.webmanifest">
@@ -88,7 +96,7 @@ button{cursor:pointer}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.door{max-height:220px}}
 </style>
 
-<main id="view"><section class="band"><div class="wrap"><p><a href="/answers/">Safe Answers</a> / Childhood abuse survivors / Understanding your feelings</p><article><h1>How do I understand and make sense of my own feelings?</h1><p>Start by noticing and naming feelings without judging them. Many survivors were taught their feelings were wrong or dangerous, so this is a skill you&#39;re learning, not something you&#39;ve failed at.</p><p>If showing emotion wasn&#39;t safe at home, you may have learned to push feelings down. As an adult, emotions might feel confusing, overwhelming or absent.</p><p>A simple method is to check in with three questions: Where do I feel this in my body? What word comes closest? What might this feeling be telling me I need?</p><p>Feelings carry information. Anger often points to a boundary being crossed. Sadness to a loss. Fear to a need for safety. You don&#39;t have to act on every feeling, but you can listen to it.</p><h2>One thing you can try today</h2><ul><li>Use a feelings list or wheel to find words beyond &quot;fine&quot;, &quot;bad&quot; or &quot;stressed&quot;.</li></ul></article></div></section></main>
+<main id="view"><section class="band"><div class="wrap"><p><a href="/answers/">Safe Answers</a> / Childhood abuse survivors / Understanding your feelings</p><article><h1>How do I understand and make sense of my own feelings?</h1><p>Start by noticing and naming feelings without judging them. Many survivors were taught their feelings were wrong or dangerous, so this is a skill you&#39;re learning, not something you&#39;ve failed at.</p><p>If showing emotion wasn&#39;t safe at home, you may have learned to push feelings down. As an adult, emotions might feel confusing, overwhelming or absent.</p><p>A simple method is to check in with three questions: Where do I feel this in my body? What word comes closest? What might this feeling be telling me I need?</p><p>Feelings carry information. Anger often points to a boundary being crossed. Sadness to a loss. Fear to a need for safety. You don&#39;t have to act on every feeling, but you can listen to it.</p><h2>One thing you can try today</h2><ul><li>Use a feelings list or wheel to find words beyond &quot;fine&quot;, &quot;bad&quot; or &quot;stressed&quot;.</li></ul><p>Written by Caryn Walker, counsellor and life coach.</p></article></div></section></main>
 
 <style>
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -170,6 +178,7 @@ button{cursor:pointer}
 .peeks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:620px}
 .peeks img{width:100%;border-radius:8px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(69,58,99,.15);display:block}
 .tcover img{width:100%;border-radius:8px;display:block}
+.also{font-size:14px;color:var(--mute);margin:-4px 0 10px}
 .teaser{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:start;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:22px;margin:30px 0}
 .tcover{display:block;box-shadow:0 6px 18px rgba(69,58,99,.25);border-radius:8px}
 .instSteps li{margin:8px 0}
@@ -421,6 +430,7 @@ function answer(a){
   return `<section class="band"><div class="wrap cols"><article class="ans ${a.s}">
     <div class="crumb"><a href="#home">Home</a> / <a href="#${slug[a.s]}">${esc(S.name)}</a> / ${esc(a.t)}</div>
     <h1>${esc(a.q)}</h1>
+    ${a.alsoAsked ? `<p class="also">Also asked as: ${a.alsoAsked.map(x => '\u201c' + esc(x) + '\u201d').join(', ')}</p>` : ''}
     ${main}
     ${g ? teaser(g) : ''}
     <div class="feel" id="feel"><span>Was this helpful?</span><button class="btn ghost" data-feel>Yes</button><button class="btn ghost" data-feel>Not quite</button></div>

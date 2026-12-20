@@ -5,10 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How do I talk to my doctor about trauma and my symptoms? | Caryn Walker</title>
 <link rel="canonical" href="https://carynwalker.com/answers/talking-to-doctor-about-trauma/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Safe Answers · Caryn Walker">
+<meta property="og:url" content="https://carynwalker.com/answers/talking-to-doctor-about-trauma/">
 <meta property="og:title" content="How do I talk to my doctor about trauma and my symptoms? | Caryn Walker">
 <meta property="og:description" content="Prepare beforehand, bring notes, and share only what you&#39;re comfortable with. You don&#39;t have to tell your whole story to get the right care.">
+<meta property="og:image" content="https://carynwalker.com/answers/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="app-base" content="/answers/">
 <meta name="app-page" content="q-talking-to-doctor-about-trauma">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How do I talk to my doctor about trauma and my symptoms?","description":"Prepare beforehand, bring notes, and share only what you're comfortable with. You don't have to tell your whole story to get the right care.","author":{"@type":"Person","name":"Caryn Walker","jobTitle":"Counsellor and life coach","url":"https://carynwalker.com"},"publisher":{"@type":"Person","name":"Caryn Walker","url":"https://carynwalker.com"},"mainEntityOfPage":"https://carynwalker.com/answers/talking-to-doctor-about-trauma/","image":"https://carynwalker.com/answers/og.jpg","inLanguage":"en-GB","about":"Childhood abuse survivors","keywords":"How do I talk to my doctor about trauma and my symptoms?"}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Prepare beforehand, bring notes, and share only what you&#39;re comfortable with. You don&#39;t have to tell your whole story to get the right care.">
 <link rel="manifest" href="/answers/manifest.webmanifest">
@@ -88,7 +96,7 @@ button{cursor:pointer}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.door{max-height:220px}}
 </style>
 
-<main id="view"><section class="band"><div class="wrap"><p><a href="/answers/">Safe Answers</a> / Childhood abuse survivors / Invisible scars</p><article><h1>How do I talk to my doctor about trauma and my symptoms?</h1><p>Prepare beforehand, bring notes, and share only what you&#39;re comfortable with. You don&#39;t have to tell your whole story to get the right care.</p><p>Medical appointments can be hard for survivors: feeling rushed, not believed, or being examined can all bring back old feelings.</p><p>Before the appointment, write down your main symptoms, when they started, how they affect your daily life, and your questions. Bring your symptom diary if you have one. You might say: &quot;I had a very difficult childhood, and I think it may affect my health. I&#39;d like that to be taken into account.&quot;</p><p>You can ask for a longer appointment, bring someone with you, ask for things to be explained, or ask for a chaperone. If you feel dismissed, you&#39;re allowed to ask for a second opinion.</p><h2>One thing you can try today</h2><ul><li>Write your top three symptoms and your top question on your phone, ready for your next appointment.</li></ul></article></div></section></main>
+<main id="view"><section class="band"><div class="wrap"><p><a href="/answers/">Safe Answers</a> / Childhood abuse survivors / Invisible scars</p><article><h1>How do I talk to my doctor about trauma and my symptoms?</h1><p>Prepare beforehand, bring notes, and share only what you&#39;re comfortable with. You don&#39;t have to tell your whole story to get the right care.</p><p>Medical appointments can be hard for survivors: feeling rushed, not believed, or being examined can all bring back old feelings.</p><p>Before the appointment, write down your main symptoms, when they started, how they affect your daily life, and your questions. Bring your symptom diary if you have one. You might say: &quot;I had a very difficult childhood, and I think it may affect my health. I&#39;d like that to be taken into account.&quot;</p><p>You can ask for a longer appointment, bring someone with you, ask for things to be explained, or ask for a chaperone. If you feel dismissed, you&#39;re allowed to ask for a second opinion.</p><h2>One thing you can try today</h2><ul><li>Write your top three symptoms and your top question on your phone, ready for your next appointment.</li></ul><p>Written by Caryn Walker, counsellor and life coach.</p></article></div></section></main>
 
 <style>
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -170,6 +178,7 @@ button{cursor:pointer}
 .peeks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:620px}
 .peeks img{width:100%;border-radius:8px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(69,58,99,.15);display:block}
 .tcover img{width:100%;border-radius:8px;display:block}
+.also{font-size:14px;color:var(--mute);margin:-4px 0 10px}
 .teaser{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:start;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:22px;margin:30px 0}
 .tcover{display:block;box-shadow:0 6px 18px rgba(69,58,99,.25);border-radius:8px}
 .instSteps li{margin:8px 0}
@@ -421,6 +430,7 @@ function answer(a){
   return `<section class="band"><div class="wrap cols"><article class="ans ${a.s}">
     <div class="crumb"><a href="#home">Home</a> / <a href="#${slug[a.s]}">${esc(S.name)}</a> / ${esc(a.t)}</div>
     <h1>${esc(a.q)}</h1>
+    ${a.alsoAsked ? `<p class="also">Also asked as: ${a.alsoAsked.map(x => '\u201c' + esc(x) + '\u201d').join(', ')}</p>` : ''}
     ${main}
     ${g ? teaser(g) : ''}
     <div class="feel" id="feel"><span>Was this helpful?</span><button class="btn ghost" data-feel>Yes</button><button class="btn ghost" data-feel>Not quite</button></div>

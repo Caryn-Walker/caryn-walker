@@ -18,6 +18,8 @@
      safety   true = show the "your safety first" box
      guide    id of a paid guide to suggest (see GUIDES)
      book     true = show a "Book a session with Caryn" link
+     seoTitle  (optional) the title Google shows, worded how people search
+     alsoAsked (optional) other ways people search for this question
      member   true = members-only answer (shows preview + what's inside)
      inside   (members only) list of what the full answer covers
    ========================================================= */
@@ -43,6 +45,8 @@ window.ANSWERS = [
 
 {
   id: "am-i-in-a-narcissistic-relationship", s: "n", t: "Recognising it", approved: true,
+  seoTitle: "Am I living with a narcissist? Signs of a narcissistic relationship",
+  alsoAsked: ["Am I living with a narcissist?", "Is my partner a narcissist?", "Signs of a narcissistic husband or wife", "Am I in a narcissistic relationship?"],
   q: "How do I know if I'm in a narcissistic relationship?",
   short: "Look at the pattern, not single moments. If you often feel confused, on edge, blamed and smaller than you used to be, and the relationship swings between warmth and coldness, take that seriously.",
   body: [
@@ -58,6 +62,8 @@ window.ANSWERS = [
 },
 {
   id: "what-is-gaslighting", s: "n", t: "Recognising it", approved: true,
+  seoTitle: "What is gaslighting? Signs it's happening to you",
+  alsoAsked: ["Am I being gaslighted?", "Signs of gaslighting in a relationship"],
   q: "What is gaslighting, and how do I know it's happening to me?",
   short: "Gaslighting is when someone repeatedly makes you doubt your own memory, perception or sanity, so that you start to rely on their version of reality instead of yours.",
   body: [
@@ -72,6 +78,8 @@ window.ANSWERS = [
 },
 {
   id: "why-cant-i-leave", s: "n", t: "Recognising it", approved: true,
+  seoTitle: "Why can't I leave a narcissist?",
+  alsoAsked: ["Why do I stay with someone who hurts me?", "Why is it so hard to leave an abusive relationship?"],
   q: "I know it's bad. Why can't I just leave?",
   short: "Because it isn't simple. Fear, money, children, housing, love, hope and a deep trauma bond all hold people in place. Not having left yet isn't a failure.",
   body: [
@@ -86,6 +94,8 @@ window.ANSWERS = [
 },
 {
   id: "what-is-a-trauma-bond", s: "n", t: "Trauma bonding", approved: true,
+  seoTitle: "What is a trauma bond?",
+  alsoAsked: ["Trauma bonding explained"],
   q: "What is a trauma bond?",
   short: "A trauma bond is a powerful emotional attachment to someone who hurts you. It forms when cruelty and kindness are mixed together, so that the person causing the pain is also the one you turn to for comfort.",
   body: [
@@ -100,6 +110,8 @@ window.ANSWERS = [
 },
 {
   id: "how-do-i-know-if-im-trauma-bonded", s: "n", t: "Trauma bonding", approved: true,
+  seoTitle: "Am I trauma bonded? Signs of a trauma bond",
+  alsoAsked: ["Signs of trauma bonding", "Why do I love someone who hurts me?"],
   q: "How do I know if I'm trauma bonded?",
   short: "One of the clearest signs is this: when you ask yourself why you love them, it's hard to give a clear answer about how they treat you now.",
   body: [
@@ -129,6 +141,8 @@ window.ANSWERS = [
 },
 {
   id: "how-do-i-break-a-trauma-bond", s: "n", t: "Trauma bonding", approved: true,
+  seoTitle: "How to break a trauma bond",
+  alsoAsked: ["How do I stop missing someone who hurt me?"],
   q: "How do I break a trauma bond?",
   short: "Breaking a trauma bond takes time, distance and support. It often feels like withdrawal, because in many ways it is. The pull lessens the longer you stay away.",
   body: [
@@ -143,6 +157,8 @@ window.ANSWERS = [
 },
 {
   id: "how-to-respond-to-goading", s: "n", t: "Responding to goading", approved: true,
+  seoTitle: "How to respond when a narcissist tries to provoke you",
+  alsoAsked: ["How do I stop arguing with a narcissist?", "How to react to a narcissist's goading"],
   q: "How should I react when they try to goad me into an argument?",
   short: "Give as little reaction as you safely can. Goading works by getting an emotional response. Calm, short, boring answers take away the fuel.",
   body: [
@@ -157,6 +173,8 @@ window.ANSWERS = [
 },
 {
   id: "what-is-grey-rock", s: "n", t: "Responding to goading", approved: true,
+  seoTitle: "The grey rock method: what it is, and does it work?",
+  alsoAsked: ["How do I grey rock a narcissist?"],
   q: "What is the grey rock method and does it work?",
   short: "Grey rock means becoming as uninteresting as a grey rock: calm, brief and unemotional, so there's nothing for them to feed on. It can lower conflict, but it isn't right for every situation.",
   body: [
@@ -186,6 +204,8 @@ window.ANSWERS = [
 },
 {
   id: "how-to-leave-safely", s: "n", t: "Leaving safely", approved: true,
+  seoTitle: "How to leave a narcissist safely",
+  alsoAsked: ["How do I leave an abusive relationship safely?", "Safety plan for leaving a narcissist"],
   q: "How do I leave a narcissist safely?",
   short: "Plan quietly, get specialist support, and don't announce you're leaving if it might put you at risk. The time around leaving can be the most dangerous, so a safety plan matters.",
   body: [
@@ -204,6 +224,8 @@ window.ANSWERS = [
 },
 {
   id: "will-they-come-after-me", s: "n", t: "Leaving safely", approved: true,
+  seoTitle: "What is hoovering? When a narcissist tries to pull you back",
+  alsoAsked: ["Narcissist hoovering after you leave", "Will my ex try to get me back?"],
   q: "What if they try to pull me back after I leave?",
   short: "They probably will try. Expect apologies, promises, guilt, gifts, crisis stories or anger. Knowing this ahead of time helps you hold your ground.",
   body: [
@@ -218,6 +240,8 @@ window.ANSWERS = [
 },
 {
   id: "narcissistic-parent-adult", s: "n", t: "Narcissistic family", approved: true,
+  seoTitle: "How to deal with a narcissistic parent as an adult",
+  alsoAsked: ["Signs of a narcissistic mother", "How do I cope with a narcissistic father?"],
   q: "How do I deal with a narcissistic parent now that I'm an adult?",
   short: "You get to decide how much contact you have and on what terms. You can love a parent and still protect yourself from them.",
   body: [
@@ -232,6 +256,8 @@ window.ANSWERS = [
 },
 {
   id: "flying-monkeys", s: "n", t: "Narcissistic family", approved: true,
+  seoTitle: "Flying monkeys: when family takes the narcissist's side",
+  alsoAsked: ["What are flying monkeys?"],
   q: "What do I do when family members take the narcissist's side?",
   short: "This is painful and common. Narcissistic people are often skilled at shaping the story. You don't owe anyone a defence, and you can't make people see what they're not ready to see.",
   body: [
@@ -246,6 +272,8 @@ window.ANSWERS = [
 },
 {
   id: "why-do-i-miss-them", s: "n", t: "After leaving", approved: true,
+  seoTitle: "Why do I miss the narcissist after leaving?",
+  alsoAsked: ["Why do I still miss my abuser?"],
   q: "I've left. Why do I still miss them?",
   short: "Because you bonded with the best version of them, and because your body got used to the highs and lows. Missing them doesn't mean you made the wrong choice.",
   body: [
@@ -286,6 +314,8 @@ window.ANSWERS = [
 },
 {
   id: "is-it-me-who-is-the-narcissist", s: "n", t: "Recognising it", approved: true, book: true,
+  seoTitle: "Am I the narcissist? Understanding reactive abuse",
+  alsoAsked: ["They say I'm the narcissist", "What is reactive abuse?"],
   q: "They say I'm the narcissist. What if they're right?",
   short: "The fact that you're asking, and worrying about hurting others, is a good sign. People who abuse others rarely question themselves this way.",
   body: [
@@ -303,6 +333,8 @@ window.ANSWERS = [
 
 {
   id: "how-does-childhood-abuse-affect-adults", s: "c", t: "How it affects you", approved: true,
+  seoTitle: "How does childhood abuse affect adults?",
+  alsoAsked: ["Effects of childhood trauma in adulthood", "Signs of childhood trauma in adults"],
   q: "How does childhood abuse affect me as an adult?",
   short: "It can shape how you see yourself, how safe you feel in your body, how you relate to others and how you handle stress. These effects make sense, and they can change.",
   body: [
@@ -319,6 +351,8 @@ window.ANSWERS = [
 },
 {
   id: "what-is-complex-ptsd", s: "c", t: "Invisible scars", approved: true, book: true,
+  seoTitle: "What is complex PTSD (C-PTSD)? Signs and symptoms",
+  alsoAsked: ["C-PTSD symptoms", "Complex PTSD from childhood abuse"],
   q: "What is complex PTSD (C-PTSD)?",
   short: "C-PTSD is a recognised condition that can develop after long-lasting or repeated trauma, especially trauma you couldn't escape, like childhood abuse. It includes the symptoms of PTSD, plus deep effects on how you feel about yourself, manage emotions, and relate to others.",
   body: [
@@ -347,6 +381,8 @@ window.ANSWERS = [
 },
 {
   id: "dysregulated-nervous-system", s: "c", t: "Invisible scars", approved: true,
+  seoTitle: "What is a dysregulated nervous system?",
+  alsoAsked: ["Signs of a dysregulated nervous system"],
   q: "What does it mean to have a dysregulated nervous system?",
   short: "It means your body's stress system is out of balance: often stuck on high alert, swinging into shutdown, or jumping between the two, even when you're safe.",
   body: [
@@ -361,6 +397,8 @@ window.ANSWERS = [
 },
 {
   id: "trauma-and-pots", s: "c", t: "Invisible scars", approved: true,
+  seoTitle: "Childhood trauma and POTS: is there a link?",
+  alsoAsked: ["Can trauma cause POTS?"],
   q: "Is there a link between childhood trauma and conditions like POTS?",
   short: "Research is increasingly recognising a link between trauma and autonomic conditions like POTS, though it's still being understood. Trauma is one possible factor among several, and whatever the cause, the symptoms are real.",
   body: [
@@ -432,6 +470,8 @@ window.ANSWERS = [
 },
 {
   id: "always-on-edge", s: "c", t: "Body and mind", approved: true,
+  seoTitle: "Why am I always on edge? Hypervigilance explained",
+  alsoAsked: ["Hypervigilance from childhood trauma"],
   q: "Why am I always on edge, even when nothing is wrong?",
   short: "That's hypervigilance. You learned to scan for danger because you needed to. Your body hasn't yet learned that you're safe now.",
   body: [
@@ -447,6 +487,8 @@ window.ANSWERS = [
 },
 {
   id: "people-pleasing-fawning", s: "c", t: "Understanding your feelings", approved: true,
+  seoTitle: "Why do I always put others first? People-pleasing and the fawn response",
+  alsoAsked: ["What is the fawn response?", "Why am I a people pleaser?"],
   q: "Why do I always put everyone else first?",
   short: "People-pleasing, sometimes called fawning, is often a survival response. As a child, keeping others happy may have been the safest thing you could do.",
   body: [

@@ -3,12 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>I know it&#39;s bad. Why can&#39;t I just leave? | Caryn Walker</title>
+<title>Why can&#39;t I leave a narcissist? | Caryn Walker</title>
 <link rel="canonical" href="https://carynwalker.com/answers/why-cant-i-leave/">
-<meta property="og:title" content="I know it&#39;s bad. Why can&#39;t I just leave? | Caryn Walker">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Safe Answers · Caryn Walker">
+<meta property="og:url" content="https://carynwalker.com/answers/why-cant-i-leave/">
+<meta property="og:title" content="Why can&#39;t I leave a narcissist? | Caryn Walker">
 <meta property="og:description" content="Because it isn&#39;t simple. Fear, money, children, housing, love, hope and a deep trauma bond all hold people in place. Not having left yet isn&#39;t a failure.">
+<meta property="og:image" content="https://carynwalker.com/answers/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="app-base" content="/answers/">
 <meta name="app-page" content="q-why-cant-i-leave">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why can't I leave a narcissist?","description":"Because it isn't simple. Fear, money, children, housing, love, hope and a deep trauma bond all hold people in place. Not having left yet isn't a failure.","author":{"@type":"Person","name":"Caryn Walker","jobTitle":"Counsellor and life coach","url":"https://carynwalker.com"},"publisher":{"@type":"Person","name":"Caryn Walker","url":"https://carynwalker.com"},"mainEntityOfPage":"https://carynwalker.com/answers/why-cant-i-leave/","image":"https://carynwalker.com/answers/og.jpg","inLanguage":"en-GB","about":"Narcissistic abuse","keywords":"I know it's bad. Why can't I just leave?, Why do I stay with someone who hurts me?, Why is it so hard to leave an abusive relationship?"}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Because it isn&#39;t simple. Fear, money, children, housing, love, hope and a deep trauma bond all hold people in place. Not having left yet isn&#39;t a failure.">
 <link rel="manifest" href="/answers/manifest.webmanifest">
@@ -88,7 +96,7 @@ button{cursor:pointer}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.door{max-height:220px}}
 </style>
 
-<main id="view"><section class="band"><div class="wrap"><p><a href="/answers/">Safe Answers</a> / Narcissistic abuse / Recognising it</p><article><h1>I know it&#39;s bad. Why can&#39;t I just leave?</h1><p>Because it isn&#39;t simple. Fear, money, children, housing, love, hope and a deep trauma bond all hold people in place. Not having left yet isn&#39;t a failure.</p><p>A trauma bond forms when kindness and cruelty are mixed together. The good moments feel like relief, and your mind holds on to them as proof that things could get better. This is a natural human response, not a sign that something is wrong with you.</p><p>There are often very practical barriers too: where you would live, how you would pay for things, what would happen with children or pets, and whether leaving would make them more dangerous.</p><p>Being stuck is very different from being unable to change anything. You can start building safety, support and options now, quietly and at your own pace.</p><h2>One thing you can try today</h2><ul><li>Talk to a domestic abuse helpline about your options. You don&#39;t have to be ready to leave to call.</li></ul></article></div></section></main>
+<main id="view"><section class="band"><div class="wrap"><p><a href="/answers/">Safe Answers</a> / Narcissistic abuse / Recognising it</p><article><h1>I know it&#39;s bad. Why can&#39;t I just leave?</h1><p>Also asked as: “Why do I stay with someone who hurts me?”, “Why is it so hard to leave an abusive relationship?”</p><p>Because it isn&#39;t simple. Fear, money, children, housing, love, hope and a deep trauma bond all hold people in place. Not having left yet isn&#39;t a failure.</p><p>A trauma bond forms when kindness and cruelty are mixed together. The good moments feel like relief, and your mind holds on to them as proof that things could get better. This is a natural human response, not a sign that something is wrong with you.</p><p>There are often very practical barriers too: where you would live, how you would pay for things, what would happen with children or pets, and whether leaving would make them more dangerous.</p><p>Being stuck is very different from being unable to change anything. You can start building safety, support and options now, quietly and at your own pace.</p><h2>One thing you can try today</h2><ul><li>Talk to a domestic abuse helpline about your options. You don&#39;t have to be ready to leave to call.</li></ul><p>Written by Caryn Walker, counsellor and life coach.</p></article></div></section></main>
 
 <style>
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -170,6 +178,7 @@ button{cursor:pointer}
 .peeks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:620px}
 .peeks img{width:100%;border-radius:8px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(69,58,99,.15);display:block}
 .tcover img{width:100%;border-radius:8px;display:block}
+.also{font-size:14px;color:var(--mute);margin:-4px 0 10px}
 .teaser{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:start;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:22px;margin:30px 0}
 .tcover{display:block;box-shadow:0 6px 18px rgba(69,58,99,.25);border-radius:8px}
 .instSteps li{margin:8px 0}
@@ -421,6 +430,7 @@ function answer(a){
   return `<section class="band"><div class="wrap cols"><article class="ans ${a.s}">
     <div class="crumb"><a href="#home">Home</a> / <a href="#${slug[a.s]}">${esc(S.name)}</a> / ${esc(a.t)}</div>
     <h1>${esc(a.q)}</h1>
+    ${a.alsoAsked ? `<p class="also">Also asked as: ${a.alsoAsked.map(x => '\u201c' + esc(x) + '\u201d').join(', ')}</p>` : ''}
     ${main}
     ${g ? teaser(g) : ''}
     <div class="feel" id="feel"><span>Was this helpful?</span><button class="btn ghost" data-feel>Yes</button><button class="btn ghost" data-feel>Not quite</button></div>
