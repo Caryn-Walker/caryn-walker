@@ -27,7 +27,7 @@ window.SECTIONS = [
     id: "n",
     name: "Narcissistic abuse",
     tag: "Living with, recognising and leaving a narcissist",
-    topics: ["Recognising it", "Living with it", "Responding to goading", "Leaving safely", "Narcissistic family", "After leaving"]
+    topics: ["Recognising it", "Trauma bonding", "Living with it", "Responding to goading", "Leaving safely", "Narcissistic family", "After leaving"]
   },
   {
     id: "c",
@@ -83,6 +83,63 @@ window.ANSWERS = [
     "Talk to a domestic abuse helpline about your options. You don't have to be ready to leave to call."
   ],
   safety: true, guide: "safe-exit"
+},
+{
+  id: "what-is-a-trauma-bond", s: "n", t: "Trauma bonding", approved: true,
+  q: "What is a trauma bond?",
+  short: "A trauma bond is a powerful emotional attachment to someone who hurts you. It forms when cruelty and kindness are mixed together, so that the person causing the pain is also the one you turn to for comfort.",
+  body: [
+    "A trauma bond usually starts with love-bombing: intense attention, affection and promises that feel like everything you've ever wanted. Then the criticism, coldness and control begin, slowly at first. But every so often, the warmth comes back, just enough to remind you of how it felt at the start.",
+    "That pattern of hurt, then relief, then hurt again is incredibly powerful. Your brain's reward system starts to crave the good moments, in a way that works much like an addiction. The worse the low points, the more precious the crumbs of affection feel.",
+    "A trauma bond isn't love in the healthy sense, and it isn't a sign of weakness. It's a natural human response to an unnatural situation, and it can happen to anyone."
+  ],
+  tryThis: [
+    "Notice whether the good moments in your relationship feel like relief rather than happiness. Relief is often a sign of a trauma bond."
+  ],
+  guide: "trauma-bond"
+},
+{
+  id: "how-do-i-know-if-im-trauma-bonded", s: "n", t: "Trauma bonding", approved: true,
+  q: "How do I know if I'm trauma bonded?",
+  short: "One of the clearest signs is this: when you ask yourself why you love them, it's hard to give a clear answer about how they treat you now.",
+  body: [
+    "Try asking yourself, honestly: \"Why do I love them?\" People in healthy relationships can usually name things about the present: \"They're kind to me.\" \"They support me.\" \"I feel safe and respected.\"",
+    "When someone is trauma bonded, the answers often point somewhere else: to the past (\"He was so different at the start\"), to time (\"We've been together so long\"), to hope (\"I know the real her, deep down\"), to need (\"I don't know who I'd be without him\"), or to nothing clear at all (\"I just… do\").",
+    "None of these describe how they treat you today. That's because a trauma bond isn't built on the present. It's built on the memory of the love-bombing, and on the occasional crumbs of affection that bring that feeling back, while at the same time you're being criticised, devalued, and taught that your feelings don't matter and that you need them.",
+    "Other signs include defending them to others even when you know they were wrong, feeling you can't leave even though you're unhappy, going back after leaving, feeling huge relief when they're nice to you, and blaming yourself for their behaviour."
+  ],
+  tryThis: [
+    "Write down five reasons you love them. Next to each one, write \"now\" if it's about how they treat you today, or \"then\" if it's about the past, hope or need. Notice how many say \"now\"."
+  ],
+  guide: "trauma-bond"
+},
+{
+  id: "why-do-small-kindnesses-mean-so-much", s: "n", t: "Trauma bonding", approved: true,
+  q: "Why do the small moments of kindness mean so much?",
+  short: "Because they're rare and unpredictable. When kindness only comes now and then, in between criticism and coldness, your brain treats each crumb as a huge reward, and keeps hoping for the next one.",
+  body: [
+    "This is sometimes called intermittent reinforcement. When rewards come unpredictably, we hold on to them more tightly than when they come all the time. It's the same pattern that keeps people pulling the handle on a slot machine.",
+    "In a narcissistic relationship, a kind word, a hug, or a glimpse of \"the person they were at the start\" can feel like the sun coming out. You might replay it for days, and push aside everything else.",
+    "But a healthy relationship doesn't run on crumbs. Kindness, respect and care should be the normal, everyday way you're treated, not a reward you wait for."
+  ],
+  tryThis: [
+    "The next time they're kind, notice it, then gently ask yourself: \"Is this how I'm treated most of the time, or is it a crumb?\""
+  ],
+  guide: "trauma-bond"
+},
+{
+  id: "how-do-i-break-a-trauma-bond", s: "n", t: "Trauma bonding", approved: true,
+  q: "How do I break a trauma bond?",
+  short: "Breaking a trauma bond takes time, distance and support. It often feels like withdrawal, because in many ways it is. The pull lessens the longer you stay away.",
+  body: [
+    "Understanding the bond is the first step. Once you can see that what you're feeling is the pull of the pattern, not proof of true love, it starts to lose some of its power.",
+    "Distance matters. Every bit of contact, every message or check of their social media, can restart the cycle. Many people find that limiting or ending contact, where it's safe to do so, is what finally loosens the bond.",
+    "Expect it to be hard. You may miss them intensely, feel tempted to go back, or doubt your decision. That's the bond, not a sign you've made a mistake. Being out of the relationship and feeling free of it are not the same thing. Your body and mind need time to catch up."
+  ],
+  tryThis: [
+    "When the pull comes, finish this sentence: \"I miss them, and I also remember…\""
+  ],
+  guide: "trauma-bond"
 },
 {
   id: "how-to-respond-to-goading", s: "n", t: "Responding to goading", approved: true,
@@ -418,6 +475,12 @@ window.GUIDES = [
     blurb: "A step-by-step planner for leaving safely: documents, money, tech safety, where to go and what to say.", inside: ["A fill-in safety plan, with a one-page summary to photograph", "Documents and essentials checklist", "Phone, tracking and online safety checks", "Planning for money, children and pets", "Your plan for the day you leave, and the weeks after"],
     tags: ["Fill-in workbook", "Checklists", "Printable PDF"], forWho: "For anyone thinking about leaving an abusive relationship, now or one day.",
     includes: ["A 10-part fill-in safety plan you work through at your own pace", "Incident log, and a \"Is it getting worse?\" danger-sign checklist", "A letter to your future self, for the days doubt creeps in", "Support circle planner and code word page", "Documents and essentials checklist (two full lists)", "Money planner for your first month", "Phone, tracking and online safety checklist", "Children and pets planning pages", "Leaving-day plan and checklist", "After-you-leave contact plan and legal protection guide", "Looking after yourself: grounding steps and reflection pages", "Your whole plan on one page, ready to photograph", "UK, US and worldwide helplines"],
+    buyUrl: "" },
+  { id: "trauma-bond", s: "n", title: "Breaking the trauma bond", type: "Workbook · 18 pages", price: "£12",
+    blurb: "See the bond clearly, understand why it's so hard to leave, and gently loosen the pull.",
+    inside: ["The trauma bond cycle, explained","The \"Why do I love them?\" exercise","A crumbs log and a cycle tracker","A plan for when the pull comes"],
+    tags: ["Workbook","Exercises","Trackers"], forWho: "For anyone who loves someone who hurts them, and can't explain why they stay.",
+    includes: ["What a trauma bond is, and why it feels like love","The cycle: love-bombing, devaluing, hurt and crumbs, with a diagram","Why it's so hard to see from the inside","The \"Why do I love them?\" exercise, with now, then, hope and need","What healthy love sounds like, compared with a trauma bond","A signs-of-a-trauma-bond checklist","The crumbs log: what came before each kind moment","My cycle: describe each stage in your own relationship","Seven steps to loosen the bond","My reality list, to read when the crumbs come","A plan for when the pull comes","Withdrawal, and looking after your body","If you go back: no shame, and what to keep hold of","A letter to the part of you that still loves them","Helplines"],
     buyUrl: "" },
   { id: "grey-rock", s: "n", title: "Grey rock and boundary scripts", type: "Phrasebook · 60+ scripts · 15 pages", price: "£9",
     blurb: "Calm, ready-made replies for goading, guilt-trips, co-parenting messages and family pressure.", inside: ["60+ calm replies for goading, guilt-trips and accusations", "Grey rock message templates for co-parenting", "Scripts for family pressure and flying monkeys", "How to hold a boundary when they push back"],
