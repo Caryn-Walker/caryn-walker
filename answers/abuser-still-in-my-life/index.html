@@ -5,10 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How do I cope when the person who abused me is still in my life? | Caryn Walker</title>
 <link rel="canonical" href="https://carynwalker.com/answers/abuser-still-in-my-life/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Safe Answers · Caryn Walker">
+<meta property="og:url" content="https://carynwalker.com/answers/abuser-still-in-my-life/">
 <meta property="og:title" content="How do I cope when the person who abused me is still in my life? | Caryn Walker">
 <meta property="og:description" content="You have more choice than you may feel you do. You can decide how much contact to have, on what terms, and you can protect yourself during contact.">
+<meta property="og:image" content="https://carynwalker.com/answers/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="app-base" content="/answers/">
 <meta name="app-page" content="q-abuser-still-in-my-life">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How do I cope when the person who abused me is still in my life?","description":"You have more choice than you may feel you do. You can decide how much contact to have, on what terms, and you can protect yourself during contact.","author":{"@type":"Person","name":"Caryn Walker","jobTitle":"Counsellor and life coach","url":"https://carynwalker.com"},"publisher":{"@type":"Person","name":"Caryn Walker","url":"https://carynwalker.com"},"mainEntityOfPage":"https://carynwalker.com/answers/abuser-still-in-my-life/","image":"https://carynwalker.com/answers/og.jpg","inLanguage":"en-GB","about":"Childhood abuse survivors","keywords":"How do I cope when the person who abused me is still in my life?"}</script>
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="You have more choice than you may feel you do. You can decide how much contact to have, on what terms, and you can protect yourself during contact.">
 <link rel="manifest" href="/answers/manifest.webmanifest">
@@ -88,7 +96,7 @@ button{cursor:pointer}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.door{max-height:220px}}
 </style>
 
-<main id="view"><section class="band"><div class="wrap"><p><a href="/answers/">Safe Answers</a> / Childhood abuse survivors / When the abuser is still in your life</p><article><h1>How do I cope when the person who abused me is still in my life?</h1><p>You have more choice than you may feel you do. You can decide how much contact to have, on what terms, and you can protect yourself during contact.</p><p>Many survivors still see an abusive parent, sibling or relative at family events or in caring roles. Contact can stir up old fear and make you feel young and powerless again.</p><p>Options range from full contact with clear boundaries, to reduced or structured contact, to no contact. None of these is &quot;right&quot; for everyone. What matters is what keeps you safest and most yourself.</p><p>If you choose contact, plan for it: who else will be there, how long you&#39;ll stay, how you&#39;ll leave, and who you&#39;ll talk to afterwards.</p><h2>One thing you can try today</h2><ul><li>Before contact, decide one boundary you&#39;ll hold, for example leaving if a certain topic comes up.</li></ul></article></div></section></main>
+<main id="view"><section class="band"><div class="wrap"><p><a href="/answers/">Safe Answers</a> / Childhood abuse survivors / When the abuser is still in your life</p><article><h1>How do I cope when the person who abused me is still in my life?</h1><p>You have more choice than you may feel you do. You can decide how much contact to have, on what terms, and you can protect yourself during contact.</p><p>Many survivors still see an abusive parent, sibling or relative at family events or in caring roles. Contact can stir up old fear and make you feel young and powerless again.</p><p>Options range from full contact with clear boundaries, to reduced or structured contact, to no contact. None of these is &quot;right&quot; for everyone. What matters is what keeps you safest and most yourself.</p><p>If you choose contact, plan for it: who else will be there, how long you&#39;ll stay, how you&#39;ll leave, and who you&#39;ll talk to afterwards.</p><h2>One thing you can try today</h2><ul><li>Before contact, decide one boundary you&#39;ll hold, for example leaving if a certain topic comes up.</li></ul><p>Written by Caryn Walker, counsellor and life coach.</p></article></div></section></main>
 
 <style>
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -170,6 +178,7 @@ button{cursor:pointer}
 .peeks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:620px}
 .peeks img{width:100%;border-radius:8px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(69,58,99,.15);display:block}
 .tcover img{width:100%;border-radius:8px;display:block}
+.also{font-size:14px;color:var(--mute);margin:-4px 0 10px}
 .teaser{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:start;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:22px;margin:30px 0}
 .tcover{display:block;box-shadow:0 6px 18px rgba(69,58,99,.25);border-radius:8px}
 .instSteps li{margin:8px 0}
@@ -421,6 +430,7 @@ function answer(a){
   return `<section class="band"><div class="wrap cols"><article class="ans ${a.s}">
     <div class="crumb"><a href="#home">Home</a> / <a href="#${slug[a.s]}">${esc(S.name)}</a> / ${esc(a.t)}</div>
     <h1>${esc(a.q)}</h1>
+    ${a.alsoAsked ? `<p class="also">Also asked as: ${a.alsoAsked.map(x => '\u201c' + esc(x) + '\u201d').join(', ')}</p>` : ''}
     ${main}
     ${g ? teaser(g) : ''}
     <div class="feel" id="feel"><span>Was this helpful?</span><button class="btn ghost" data-feel>Yes</button><button class="btn ghost" data-feel>Not quite</button></div>
