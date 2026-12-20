@@ -27,13 +27,13 @@ window.SECTIONS = [
     id: "n",
     name: "Narcissistic abuse",
     tag: "Living with, recognising and leaving a narcissist",
-    topics: ["Recognising it", "Living with it", "Responding to goading", "Leaving safely", "Narcissistic family", "After leaving"]
+    topics: ["Recognising it", "Trauma bonding", "Living with it", "Responding to goading", "Leaving safely", "Narcissistic family", "After leaving"]
   },
   {
     id: "c",
     name: "Childhood abuse survivors",
     tag: "Understanding how childhood abuse shapes adult life",
-    topics: ["How it affects you", "Body and mind", "Understanding your feelings", "When the abuser is still in your life", "Healing"]
+    topics: ["How it affects you", "Invisible scars", "Body and mind", "Understanding your feelings", "When the abuser is still in your life", "Healing"]
   }
 ];
 
@@ -83,6 +83,63 @@ window.ANSWERS = [
     "Talk to a domestic abuse helpline about your options. You don't have to be ready to leave to call."
   ],
   safety: true, guide: "safe-exit"
+},
+{
+  id: "what-is-a-trauma-bond", s: "n", t: "Trauma bonding", approved: true,
+  q: "What is a trauma bond?",
+  short: "A trauma bond is a powerful emotional attachment to someone who hurts you. It forms when cruelty and kindness are mixed together, so that the person causing the pain is also the one you turn to for comfort.",
+  body: [
+    "A trauma bond usually starts with love-bombing: intense attention, affection and promises that feel like everything you've ever wanted. Then the criticism, coldness and control begin, slowly at first. But every so often, the warmth comes back, just enough to remind you of how it felt at the start.",
+    "That pattern of hurt, then relief, then hurt again is incredibly powerful. Your brain's reward system starts to crave the good moments, in a way that works much like an addiction. The worse the low points, the more precious the crumbs of affection feel.",
+    "A trauma bond isn't love in the healthy sense, and it isn't a sign of weakness. It's a natural human response to an unnatural situation, and it can happen to anyone."
+  ],
+  tryThis: [
+    "Notice whether the good moments in your relationship feel like relief rather than happiness. Relief is often a sign of a trauma bond."
+  ],
+  guide: "trauma-bond"
+},
+{
+  id: "how-do-i-know-if-im-trauma-bonded", s: "n", t: "Trauma bonding", approved: true,
+  q: "How do I know if I'm trauma bonded?",
+  short: "One of the clearest signs is this: when you ask yourself why you love them, it's hard to give a clear answer about how they treat you now.",
+  body: [
+    "Try asking yourself, honestly: \"Why do I love them?\" People in healthy relationships can usually name things about the present: \"They're kind to me.\" \"They support me.\" \"I feel safe and respected.\"",
+    "When someone is trauma bonded, the answers often point somewhere else: to the past (\"He was so different at the start\"), to time (\"We've been together so long\"), to hope (\"I know the real her, deep down\"), to need (\"I don't know who I'd be without him\"), or to nothing clear at all (\"I just… do\").",
+    "None of these describe how they treat you today. That's because a trauma bond isn't built on the present. It's built on the memory of the love-bombing, and on the occasional crumbs of affection that bring that feeling back, while at the same time you're being criticised, devalued, and taught that your feelings don't matter and that you need them.",
+    "Other signs include defending them to others even when you know they were wrong, feeling you can't leave even though you're unhappy, going back after leaving, feeling huge relief when they're nice to you, and blaming yourself for their behaviour."
+  ],
+  tryThis: [
+    "Write down five reasons you love them. Next to each one, write \"now\" if it's about how they treat you today, or \"then\" if it's about the past, hope or need. Notice how many say \"now\"."
+  ],
+  guide: "trauma-bond"
+},
+{
+  id: "why-do-small-kindnesses-mean-so-much", s: "n", t: "Trauma bonding", approved: true,
+  q: "Why do the small moments of kindness mean so much?",
+  short: "Because they're rare and unpredictable. When kindness only comes now and then, in between criticism and coldness, your brain treats each crumb as a huge reward, and keeps hoping for the next one.",
+  body: [
+    "This is sometimes called intermittent reinforcement. When rewards come unpredictably, we hold on to them more tightly than when they come all the time. It's the same pattern that keeps people pulling the handle on a slot machine.",
+    "In a narcissistic relationship, a kind word, a hug, or a glimpse of \"the person they were at the start\" can feel like the sun coming out. You might replay it for days, and push aside everything else.",
+    "But a healthy relationship doesn't run on crumbs. Kindness, respect and care should be the normal, everyday way you're treated, not a reward you wait for."
+  ],
+  tryThis: [
+    "The next time they're kind, notice it, then gently ask yourself: \"Is this how I'm treated most of the time, or is it a crumb?\""
+  ],
+  guide: "trauma-bond"
+},
+{
+  id: "how-do-i-break-a-trauma-bond", s: "n", t: "Trauma bonding", approved: true,
+  q: "How do I break a trauma bond?",
+  short: "Breaking a trauma bond takes time, distance and support. It often feels like withdrawal, because in many ways it is. The pull lessens the longer you stay away.",
+  body: [
+    "Understanding the bond is the first step. Once you can see that what you're feeling is the pull of the pattern, not proof of true love, it starts to lose some of its power.",
+    "Distance matters. Every bit of contact, every message or check of their social media, can restart the cycle. Many people find that limiting or ending contact, where it's safe to do so, is what finally loosens the bond.",
+    "Expect it to be hard. You may miss them intensely, feel tempted to go back, or doubt your decision. That's the bond, not a sign you've made a mistake. Being out of the relationship and feeling free of it are not the same thing. Your body and mind need time to catch up."
+  ],
+  tryThis: [
+    "When the pull comes, finish this sentence: \"I miss them, and I also remember…\""
+  ],
+  guide: "trauma-bond"
 },
 {
   id: "how-to-respond-to-goading", s: "n", t: "Responding to goading", approved: true,
@@ -261,6 +318,90 @@ window.ANSWERS = [
   guide: "calm-body"
 },
 {
+  id: "what-is-complex-ptsd", s: "c", t: "Invisible scars", approved: true, book: true,
+  q: "What is complex PTSD (C-PTSD)?",
+  short: "C-PTSD is a recognised condition that can develop after long-lasting or repeated trauma, especially trauma you couldn't escape, like childhood abuse. It includes the symptoms of PTSD, plus deep effects on how you feel about yourself, manage emotions, and relate to others.",
+  body: [
+    "PTSD is often linked to a single frightening event. Complex PTSD comes from trauma that went on and on: months or years of abuse, neglect or fear, often from the very people who were supposed to keep you safe.",
+    "As well as PTSD symptoms like flashbacks, nightmares, avoiding reminders and feeling constantly on alert, C-PTSD often brings big, hard-to-manage emotions (or feeling numb and shut down), a deep sense of being worthless, ashamed or a failure, and difficulty feeling close to people or trusting them.",
+    "These aren't character flaws. They're the lasting effects of surviving something no child should have to. A survival response can make complete sense and still not be good for you now."
+  ],
+  tryThis: [
+    "If this sounds familiar, write down the symptoms you recognise. It can help when you talk to a GP or a trauma-informed therapist."
+  ],
+  guide: "invisible-scars"
+},
+{
+  id: "trauma-and-physical-health", s: "c", t: "Invisible scars", approved: true,
+  q: "Can childhood trauma affect my physical health years later?",
+  short: "Yes. Research consistently links childhood abuse and adversity with higher rates of physical health problems in adulthood. Your symptoms are real, and they're not \"all in your head\".",
+  body: [
+    "When a child lives with fear, their stress system is switched on again and again, for years. That long-term stress can affect the heart, the immune system, digestion, hormones, sleep and pain.",
+    "Many survivors live with chronic conditions: fatigue, pain, gut problems, headaches, autoimmune conditions, or problems with the autonomic nervous system. Not every health problem is linked to trauma, and trauma isn't the only factor. But for many people, it's part of the picture.",
+    "Knowing this matters. It means your body isn't failing you. It's still carrying the weight of what happened. And it means care that looks at both mind and body can help."
+  ],
+  tryThis: [
+    "Always see a doctor about physical symptoms. If you feel able, tell them about your history. It can help them understand the full picture."
+  ],
+  guide: "invisible-scars"
+},
+{
+  id: "dysregulated-nervous-system", s: "c", t: "Invisible scars", approved: true,
+  q: "What does it mean to have a dysregulated nervous system?",
+  short: "It means your body's stress system is out of balance: often stuck on high alert, swinging into shutdown, or jumping between the two, even when you're safe.",
+  body: [
+    "Your autonomic nervous system runs things you don't think about: heart rate, blood pressure, breathing, digestion, temperature. It also controls your stress responses: fight, flight, freeze and fawn.",
+    "After years of childhood trauma, this system can lose its balance. You might notice a racing heart, dizziness, feeling too hot or too cold, gut problems, exhaustion, poor sleep, being easily startled, or feeling flat and far away.",
+    "Your adult life is happening now, in the present. But parts of your nervous system may still be responding to the past. Getting out of danger doesn't automatically teach your nervous system that you're safe."
+  ],
+  tryThis: [
+    "Try the quick body check. Unclench your jaw, take your tongue off the roof of your mouth, drop your shoulders, soften around your ears, and unclench your hands."
+  ],
+  guide: "invisible-scars"
+},
+{
+  id: "trauma-and-pots", s: "c", t: "Invisible scars", approved: true,
+  q: "Is there a link between childhood trauma and conditions like POTS?",
+  short: "Research is increasingly recognising a link between trauma and autonomic conditions like POTS, though it's still being understood. Trauma is one possible factor among several, and whatever the cause, the symptoms are real.",
+  body: [
+    "POTS (postural orthostatic tachycardia syndrome) is a condition of the autonomic nervous system. When you stand up, your heart rate rises much more than it should, which can cause dizziness, fainting, a racing heart, exhaustion, brain fog and more.",
+    "Doctors are increasingly noticing POTS and other autonomic conditions in people with a history of trauma. One theory is that years of living on high alert can affect how the autonomic nervous system works. But research is still developing, and POTS can also follow infections, concussion, pregnancy or surgery. Not everyone with POTS has experienced trauma.",
+    "Autonomic conditions can be hard to diagnose and hard to live with, especially when people can't see what you're dealing with. If you have symptoms, ask your GP about assessment. Diagnosis usually involves checking your heart rate lying down and standing."
+  ],
+  tryThis: [
+    "Keep a simple symptom diary: what you felt, when, and what you were doing. It can make appointments easier and help you spot patterns."
+  ],
+  guide: "invisible-scars"
+},
+{
+  id: "why-dont-people-understand", s: "c", t: "Invisible scars", approved: true,
+  q: "Why don't people understand what I'm going through?",
+  short: "Because so many of the effects of childhood trauma are invisible. People struggle to understand what they can't see, and that can leave you feeling disbelieved, judged and very alone.",
+  body: [
+    "You might look \"fine\" on the outside while dealing with exhaustion, pain, dizziness, flashbacks, anxiety or shutdown on the inside. People may say \"you look well\", \"everyone gets tired\", or \"just put the past behind you\". Even some professionals may not join the dots.",
+    "Not being believed can feel painfully familiar for survivors, who were often not believed as children either. It can stir up old feelings of being unseen or \"too much\".",
+    "Your experience is real, whether or not anyone else can see it. You don't need anyone's permission to take it seriously."
+  ],
+  tryThis: [
+    "Write one or two sentences you could use to explain what you live with, like: \"I have a condition that affects my nervous system. Some days I need to rest, even if I look okay.\""
+  ],
+  guide: "invisible-scars"
+},
+{
+  id: "talking-to-doctor-about-trauma", s: "c", t: "Invisible scars", approved: true,
+  q: "How do I talk to my doctor about trauma and my symptoms?",
+  short: "Prepare beforehand, bring notes, and share only what you're comfortable with. You don't have to tell your whole story to get the right care.",
+  body: [
+    "Medical appointments can be hard for survivors: feeling rushed, not believed, or being examined can all bring back old feelings.",
+    "Before the appointment, write down your main symptoms, when they started, how they affect your daily life, and your questions. Bring your symptom diary if you have one. You might say: \"I had a very difficult childhood, and I think it may affect my health. I'd like that to be taken into account.\"",
+    "You can ask for a longer appointment, bring someone with you, ask for things to be explained, or ask for a chaperone. If you feel dismissed, you're allowed to ask for a second opinion."
+  ],
+  tryThis: [
+    "Write your top three symptoms and your top question on your phone, ready for your next appointment."
+  ],
+  guide: "invisible-scars"
+},
+{
   id: "why-cant-i-remember", s: "c", t: "How it affects you", approved: true,
   q: "Why can't I remember much of my childhood?",
   short: "Gaps in memory are common for survivors. The mind can protect itself by not storing or not recalling overwhelming experiences in the usual way.",
@@ -419,6 +560,12 @@ window.GUIDES = [
     tags: ["Fill-in workbook", "Checklists", "Printable PDF"], forWho: "For anyone thinking about leaving an abusive relationship, now or one day.",
     includes: ["A 10-part fill-in safety plan you work through at your own pace", "Incident log, and a \"Is it getting worse?\" danger-sign checklist", "A letter to your future self, for the days doubt creeps in", "Support circle planner and code word page", "Documents and essentials checklist (two full lists)", "Money planner for your first month", "Phone, tracking and online safety checklist", "Children and pets planning pages", "Leaving-day plan and checklist", "After-you-leave contact plan and legal protection guide", "Looking after yourself: grounding steps and reflection pages", "Your whole plan on one page, ready to photograph", "UK, US and worldwide helplines"],
     buyUrl: "" },
+  { id: "trauma-bond", s: "n", title: "Breaking the trauma bond", type: "Workbook · 18 pages", price: "£12",
+    blurb: "See the bond clearly, understand why it's so hard to leave, and gently loosen the pull.",
+    inside: ["The trauma bond cycle, explained","The \"Why do I love them?\" exercise","A crumbs log and a cycle tracker","A plan for when the pull comes"],
+    tags: ["Workbook","Exercises","Trackers"], forWho: "For anyone who loves someone who hurts them, and can't explain why they stay.",
+    includes: ["What a trauma bond is, and why it feels like love","The cycle: love-bombing, devaluing, hurt and crumbs, with a diagram","Why it's so hard to see from the inside","The \"Why do I love them?\" exercise, with now, then, hope and need","What healthy love sounds like, compared with a trauma bond","A signs-of-a-trauma-bond checklist","The crumbs log: what came before each kind moment","My cycle: describe each stage in your own relationship","Seven steps to loosen the bond","My reality list, to read when the crumbs come","A plan for when the pull comes","Withdrawal, and looking after your body","If you go back: no shame, and what to keep hold of","A letter to the part of you that still loves them","Helplines"],
+    buyUrl: "" },
   { id: "grey-rock", s: "n", title: "Grey rock and boundary scripts", type: "Phrasebook · 60+ scripts · 15 pages", price: "£9",
     blurb: "Calm, ready-made replies for goading, guilt-trips, co-parenting messages and family pressure.", inside: ["60+ calm replies for goading, guilt-trips and accusations", "Grey rock message templates for co-parenting", "Scripts for family pressure and flying monkeys", "How to hold a boundary when they push back"],
     tags: ["Phrasebook", "Templates", "Fill-in pages"], forWho: "For anyone dealing with a narcissistic partner, ex, parent or relative they can't fully avoid.",
@@ -438,6 +585,12 @@ window.GUIDES = [
     blurb: "Daily pages for the first month after leaving: cravings, doubt, self-trust and small wins.", inside: ["30 days of short journal pages", "What to do when you miss them", "Handling contact attempts and hoovering", "Small daily steps to rebuild self-trust"],
     tags: ["30-day journal", "Daily pages", "Toolkit"], forWho: "For the first month after leaving, when everything feels raw.",
     includes: ["What the first month can feel like, and why", "Toolkit: what to do when you miss them", "Toolkit: when they try to pull you back, with a contact plan", "30 daily pages, each with a check-in, a question, one small step and one kind thing", "A month that builds: safety, feelings, your voice, looking forward", "A \"looking back on 30 days\" reflection", "Helplines"],
+    buyUrl: "" },
+  { id: "invisible-scars", s: "c", title: "Invisible scars", type: "Workbook · 18 pages", price: "£12",
+    blurb: "Living with C-PTSD, a dysregulated nervous system and physical symptoms nobody can see, and how to be heard.",
+    inside: ["C-PTSD explained, with a checklist","A body and symptom diary","An appointment planner, with words to be heard","Pacing your energy on good and bad days"],
+    tags: ["Workbook","Diary","Scripts"], forWho: "For survivors living with the hidden effects of childhood trauma on mind and body.",
+    includes: ["The invisible effects of childhood trauma: mind, body and relationships","Complex PTSD explained, simply","A \"what I recognise\" checklist to take to a GP or therapist","Your nervous system and your body, including autonomic conditions such as POTS","A seven-day body diary, to spot patterns and inform doctors","Being heard by doctors: before, during and after an appointment","An appointment planner","Words for raising your history, and for when you feel dismissed","Words for explaining your condition to family, friends and work","A fill-in letter to explain what you live with","Pacing your energy, with an energy budget","A good day and bad day plan","Being kind to yourself","Finding support that understands","Helplines"],
     buyUrl: "" },
   { id: "calm-body", s: "c", title: "Calm in your body", type: "Nervous system toolkit · 16 pages", price: "£12",
     blurb: "Grounding, breathing and settling practices for hypervigilance, panic and shutdown.", inside: ["10 grounding and breathing practices", "A plan for panic, overwhelm and shutdown", "Understanding hypervigilance", "A daily nervous system check-in sheet"],
