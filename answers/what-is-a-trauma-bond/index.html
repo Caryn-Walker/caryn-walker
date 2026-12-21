@@ -281,7 +281,6 @@ footer a{display:block;padding:4px 0}
     </div>
   </div>
 </footer>
-<div class="proto">Guides and membership are coming soon.</div>
 
 <dialog id="helpDlg" aria-labelledby="hlTitle">
   <div class="dlg">
@@ -611,7 +610,8 @@ function circle(){
         <a class="btn ghost" href="#home">Keep browsing</a></div>
       <div class="tier pro"><h2>${esc(MEMBERSHIP.name)}</h2><div class="price">${esc(MEMBERSHIP.price)} <span style="font-size:18px">/ ${esc(MEMBERSHIP.per)}</span></div>
         <ul>${MEMBERSHIP.perks.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
-        <a class="btn" href="${MEMBERSHIP.joinUrl ? esc(MEMBERSHIP.joinUrl) : '#circle'}" data-buy="${esc(MEMBERSHIP.name)} membership." data-url="${esc(MEMBERSHIP.joinUrl)}">Join ${esc(MEMBERSHIP.name)}</a>
+        <a class="btn" href="${MEMBERSHIP.joinUrl ? esc(MEMBERSHIP.joinUrl) : '#circle'}" ${MEMBERSHIP.joinUrl ? 'target="_blank" rel="noopener"' : ''} data-buy="${esc(MEMBERSHIP.name)} membership." data-url="${esc(MEMBERSHIP.joinUrl)}">Join ${esc(MEMBERSHIP.name)}</a>
+        <p class="note" style="margin-top:10px">Already a member? Use the link in your welcome email from Payhip to read the members' answers.</p>
         <p style="font-size:14px;opacity:.85;margin-top:12px">Cancel any time.</p></div>
     </div>
     <h2 style="margin-top:40px;font-size:22px">Members-only answers</h2>${qList(ANSWERS.filter(a=>a.member))}
