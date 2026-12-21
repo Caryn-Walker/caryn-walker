@@ -251,6 +251,10 @@ footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px
 @media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
 footer h3{font-size:16px;color:var(--ink)}
 footer a{display:block;padding:4px 0}
+.book{display:grid;grid-template-columns:180px 1fr;gap:32px;align-items:center;max-width:860px}
+.book img{width:100%;border-radius:6px;box-shadow:0 10px 30px rgba(40,30,70,.2)}
+.bookBtns{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){.book{grid-template-columns:110px 1fr;gap:18px}}
 .proto{background:#fbf1d8;color:#5a4300;font-size:14px;padding:8px 16px;text-align:center}
 </style>
 
@@ -261,6 +265,7 @@ footer a{display:block;padding:4px 0}
       <h3>About these answers</h3>
       <p>Written by Caryn Walker, who offers online counselling and life coaching. Answers are general information, not therapy or a diagnosis.</p>
       <a href="https://carynwalker.com">Book a session at carynwalker.com</a>
+      <a href="https://carynwalker.com/author.html">Caryn's book: Tell Me You're Sorry, Daddy</a>
     </div>
     <div>
       <h3>Your privacy</h3>
@@ -501,7 +506,21 @@ function home(){
     <p style="max-width:44em">Fill-in workbooks, worksheets, scripts and toolkits to download, print and keep forever.</p>
     <div class="g3">${GUIDES.slice(0,4).map(guideCard).join('')}</div>
     <p style="margin-top:20px"><a class="btn ghost" href="#guides">See all ${GUIDES.length} guides</a></p>
-  </div></section>`;
+  </div></section>
+  <section class="band"><div class="wrap"><div class="book">
+    <img src="${BASE_IMG}covers/book-cover.webp" alt="Cover of Tell Me You're Sorry, Daddy by Caryn Walker">
+    <div>
+      <p class="eye" style="color:var(--acc)">Caryn's book</p>
+      <h2>Tell Me You're Sorry, Daddy</h2>
+      <p>Caryn's autobiography. As she says: telling your story will give somebody else their voice.</p>
+      <div class="bookBtns">
+        <a class="btn" href="https://amzn.eu/d/02B4oLEf" target="_blank" rel="noopener">Amazon UK</a>
+        <a class="btn ghost" href="https://a.co/d/04iiNsoE" target="_blank" rel="noopener">Amazon US</a>
+        <a class="btn ghost" href="https://carynwalker.com/author.html" target="_blank" rel="noopener">French and Swedish editions</a>
+      </div>
+      <p class="note" style="margin-top:12px">Amazon orders show in your account and emails, so only buy if that's safe for you.</p>
+    </div>
+  </div></div></section>`;
 }
 
 function section(s, topic){
